@@ -9,3 +9,10 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local agent memory & hooks (keep out of GitHub)
+.agents/
+AGENTS.md
+DESIGN.md
+memory.md
+PROGRESS.md

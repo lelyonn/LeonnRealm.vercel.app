@@ -1,631 +1,568 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Award, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import { Award, ExternalLink, Eye, FileText, Github, X } from "lucide-react";
 import {
   blogPosts,
-  categoryColors,
-  certificateCategories,
-  type CertificateCategory,
-  certificates,
-  otherSkills,
-  projectCategoryColors,
+  competitions,
+  coreCapabilities,
+  credentials,
+  githubRepos,
+  leadershipSummary,
+  projectCategories,
   projects,
-  techSkills,
+  proofMetrics,
+  siteConfig,
 } from "../data/portfolio";
+import type { Theme } from "../hooks/useTheme";
+import type { Credential, CredentialCategory, Page, ProjectCategory } from "../types";
 import { SharedFooter } from "../components/layout/SharedFooter";
-import { SkillMarquee } from "../components/skills/SkillMarquee";
-import { SkillPreview } from "../components/skills/SkillPreview";
-import type { Page, Skill } from "../types";
-import { useScrollReveal } from "../App";
+import { hubSections, SidebarRail, type HubSectionId } from "../components/layout/SidebarRail";
+import { ProjectCard } from "../components/projects/ProjectCard";
+
+const credentialCategories: ("All" | CredentialCategory)[] = [
+  "All",
+  "Cloud & Systems",
+  "Networking & Security",
+  "Data & Fundamentals",
+];
+
+function StickySectionHeading({ title }: { title: string }) {
+  return (
+    <div className="sticky top-0 z-20 -mx-6 mb-4 border-b border-[var(--border)] bg-[var(--background)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] md:-mx-12 md:px-12 lg:sr-only">
+      {title}
+    </div>
+  );
+}
 
 export function HomePage({
-  onSkillSelect, onSkillHover, hoveredSkill, navigate,
+  navigate,
+  initialSection,
+  theme,
+  onToggleTheme,
 }: {
-  onSkillSelect: (s: Skill) => void;
-  onSkillHover: (s: Skill | null) => void;
-  hoveredSkill: Skill | null;
-  navigate: (to: Page) => void;
+  navigate: (to: Page, slug?: string | null, anchorId?: string) => void;
+  initialSection?: HubSectionId;
+  theme: Theme;
+  onToggleTheme: () => void;
 }) {
-  const featuredPost = blogPosts[0];
-  const primaryRoles = techSkills;
-  const [activeCertCategory, setActiveCertCategory] = useState<"All" | CertificateCategory>("All");
-  const [activeCertificateIndex, setActiveCertificateIndex] = useState(0);
-  const [certAnimKey, setCertAnimKey] = useState(0);
+  const [activeSection, setActiveSection] = useState<HubSectionId>(initialSection ?? "about");
+  const [activeProjectCategory, setActiveProjectCategory] = useState<"All" | ProjectCategory>("All");
+  const [activeCredCategory, setActiveCredCategory] = useState<"All" | CredentialCategory>("All");
+  const [activePreviewCred, setActivePreviewCred] = useState<Credential | null>(null);
 
-  const filteredCertificates = activeCertCategory === "All"
-    ? certificates
-    : certificates.filter((c) => c.category === activeCertCategory);
+  useEffect(() => {
+    if (!activePreviewCred) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActivePreviewCred(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activePreviewCred]);
 
-  const activeCertificate = filteredCertificates[activeCertificateIndex] || filteredCertificates[0];
+  const filteredProjects =
+    activeProjectCategory === "All"
+      ? projects
+      : projects.filter((p) => p.category === activeProjectCategory);
 
-  const peekOffsets = filteredCertificates.length >= 3 ? [1, 2] : filteredCertificates.length === 2 ? [1] : [];
-  const visibleCertificates = peekOffsets.map(
-    (offset) => filteredCertificates[(activeCertificateIndex + offset) % filteredCertificates.length]
-  );
+  const filteredCredentials =
+    activeCredCategory === "All"
+      ? credentials
+      : credentials.filter((c) => c.category === activeCredCategory);
 
-  useScrollReveal();
-
-  const handleCategoryChange = (category: "All" | CertificateCategory) => {
-    setActiveCertCategory(category);
-    setActiveCertificateIndex(0);
-    setCertAnimKey((k) => k + 1);
+  const jumpToSection = (id: HubSectionId) => {
+    setActiveSection(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const goToCertificate = (direction: 1 | -1) => {
-    if (filteredCertificates.length <= 1) return;
-    setActiveCertificateIndex((current) => (current + direction + filteredCertificates.length) % filteredCertificates.length);
-    setCertAnimKey((k) => k + 1);
-  };
+  useEffect(() => {
+    if (initialSection && initialSection !== "about") {
+      window.requestAnimationFrame(() => {
+        document.getElementById(initialSection)?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  }, [initialSection]);
 
-  const handleDotClick = (index: number) => {
-    setActiveCertificateIndex(index);
-    setCertAnimKey((k) => k + 1);
-  };
+  useEffect(() => {
+    const ids = hubSections.map((s) => s.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id as HubSectionId);
+        }
+      },
+      { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <>
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[-120px] h-[480px] w-[900px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
-          style={{ background: "radial-gradient(closest-side, rgba(118,146,255,0.24), transparent)" }}
+    <div className="min-h-screen text-[var(--foreground)]">
+      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:flex lg:justify-between lg:gap-12 lg:px-16 lg:py-0">
+        <SidebarRail
+          activeSection={activeSection}
+          onJump={jumpToSection}
+          theme={theme}
+          onToggleTheme={onToggleTheme}
         />
 
-        <div className="mx-auto max-w-[1400px] px-6 pt-20 pb-12 md:px-12 md:pt-28 md:pb-20">
-          <div className="mb-10 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground reveal">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--portfolio-accent)]" />
-            Portfolio — 2026 / Surakarta, ID
-          </div>
+        <main className="min-w-0 pt-14 lg:w-[54%] lg:py-20">
+          {/* 01 ABOUT */}
+          <section id="about" className="mb-16 scroll-mt-16 lg:mb-24 lg:scroll-mt-20">
+            <StickySectionHeading title="About" />
 
-          <h1
-            className="max-w-5xl text-balance text-[44px] leading-[1.02] tracking-[-0.03em] md:text-[88px] lg:text-[104px] reveal"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
-          >
-            Leonard Jonathan{" "}
-            <span style={{ fontFamily: "var(--font-serif)", fontWeight: 400, fontStyle: "italic", color: "var(--portfolio-accent)" }}>
-              Saputra
-            </span>
-          </h1>
-
-          <p className="mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl reveal stagger-2">
-            An informatics engineering student with a strong foundation in cyber security and full-stack development —
-            building things that are equal parts curious and careful.
-          </p>
-
-          <div id="about" className="mt-16 grid gap-10 border-t border-border pt-12 md:grid-cols-[180px_1fr] md:gap-16">
-            <div className="text-xs uppercase tracking-[0.22em] text-muted-foreground reveal">(01) About</div>
-            <div className="max-w-3xl space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
-              <p className="reveal stagger-1">
-                Hi, I&apos;m Leonard Jonathan Saputra, an Informatics Engineering student at Universitas Sebelas Maret
-                specializing in Cyber Security. I&apos;m focused on offensive security, web penetration testing, Linux
-                environments, and network analysis, with a strong interest in understanding how systems break so I can
-                help make them stronger.
+            <div className="space-y-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+              <p>
+                I am {siteConfig.name}, a D3 Informatics Engineering student at Universitas Sebelas Maret (UNS). My day-to-day engineering work focuses on shipping full-stack web applications using Laravel, React, Inertia.js, Next.js, Node.js, and PostgreSQL.
               </p>
-              <p className="reveal stagger-2">
-                Through security projects and challenges such as the Cyber Academy PT Vulnapp Penetration Testing
-                Challenge, I&apos;ve practiced vulnerability discovery, exploitation, risk assessment, and professional
-                report writing. Alongside cyber security, I also build web applications, which helps me understand
-                digital systems from both the attacker&apos;s and developer&apos;s perspective.
-              </p>
-              <p className="reveal stagger-3">
-                I&apos;m dedicated, curious, and results-oriented. Beyond technical work, my experience in public speaking,
-                music performance, and event media has shaped how I communicate, collaborate, and lead. My goal is to
-                keep growing as a security professional who can analyze complex systems, explain risks clearly, and
-                contribute to protecting digital infrastructure.
-              </p>
-              <p className="flex flex-wrap items-center gap-3 pt-2 text-sm reveal stagger-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-muted-foreground">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--portfolio-accent)]" />
-                  Tap any skill below to read more about that role
-                </span>
-                <button
-                  onClick={() => navigate("about")}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
-                >
-                  Full story
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </button>
+              <p>
+                In parallel, I build hands-on defensive and offensive security capability: operating a Hybrid Mini SOC (Grafana Loki, CrowdSec IPS, Tailscale ACLs across Proxmox VE and a public VPS), writing Node.js deception honeypot tooling, and conducting grey-box web penetration tests with clear developer remediations.
               </p>
             </div>
-          </div>
-        </div>
 
-        <SkillMarquee
-          eyebrow="Engineering & Security"
-          skills={primaryRoles}
-          direction="left"
-          emphasis
-          speed={40}
-          onSelect={onSkillSelect}
-          onHover={onSkillHover}
-        />
-        <SkillPreview skill={hoveredSkill} navigate={navigate} />
-        <SkillMarquee
-          eyebrow="Off the Keyboard"
-          skills={otherSkills}
-          direction="right"
-          speed={48}
-          muted
-          onSelect={onSkillSelect}
-        />
-      </section>
-
-      <section id="work" className="border-t border-border">
-        <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-28">
-          <div className="mb-14 flex items-end justify-between gap-6">
-            <div>
-              <div className="mb-4 text-xs uppercase tracking-[0.22em] text-muted-foreground reveal">(02) Selected work</div>
-              <h2
-                className="text-balance text-3xl tracking-[-0.02em] md:text-5xl reveal stagger-1"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
-              >
-                Things I&apos;ve been{" "}
-                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 400 }}>tinkering</span>{" "}
-                with.
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
-            {projects.map((p, idx) => (
-              <article
-                key={p.n}
-                className={`group relative flex flex-col bg-background transition-colors hover:bg-card reveal stagger-${Math.min(idx + 1, 6)}`}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
+            <div className="mt-8 grid gap-5 border-y border-[var(--border)] py-5 sm:grid-cols-2">
+              {proofMetrics.map((metric) => (
+                <div key={metric.label}>
                   <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-transparent"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] text-foreground/90 backdrop-blur">
-                    {p.n} — {p.year}
-                  </span>
-                  <span className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">
-                    {p.credit}
-                  </span>
+                    className="text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {metric.label}
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                    {metric.value}
+                  </div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--muted-foreground)]">
+                    {metric.detail}
+                  </p>
                 </div>
-                <div className="flex flex-1 flex-col gap-6 p-6 md:p-10">
-                  <div>
-                    <span
-                      className="rounded-full px-3 py-1 text-xs text-background"
-                      style={{ backgroundColor: projectCategoryColors[p.category] }}
-                    >
-                      {p.category}
-                    </span>
-                  </div>
-                  <div className="flex items-start justify-between gap-4">
-                    <h3
-                      className="text-2xl tracking-tight md:text-3xl"
-                      style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
-                    >
-                      {p.title}
-                    </h3>
-                    <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
-                  </div>
-                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{p.blurb}</p>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="rounded-full border border-border px-3 py-1 text-xs text-foreground/80">{t}</span>
-                    ))}
-                  </div>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                    {p.github && (
-                      <a
-                        href={p.github} target="_blank" rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-                      >
-                        <Github className="h-3.5 w-3.5" strokeWidth={1.75} /> VIEW GITHUB REPOSITORY
-                      </a>
-                    )}
-                    {p.live && (
-                      <a
-                        href={p.live} target="_blank" rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} /> Live preview
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center reveal">
-            <button
-              onClick={() => navigate("projects")}
-              className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-            >
-              <span className="h-px w-10 bg-border transition-all group-hover:w-16 group-hover:bg-foreground" />
-              check out more projects at{" "}
-              <span className="text-foreground" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>/projects</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section id="certification" className="relative overflow-hidden border-t border-border">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_50%_50%,rgba(118,146,255,0.18),transparent_54%)]"
-        />
-        <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-28">
-          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between reveal">
-            <div>
-              <div className="text-xs uppercase tracking-[0.32em] text-muted-foreground">// (03) Certifications</div>
+              ))}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {(["All", ...certificateCategories] as const).map((category) => (
+
+            <div className="mt-6">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--foreground)]">
+                {leadershipSummary.title}
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {leadershipSummary.points.map((point) => (
+                  <li key={point} className="flex gap-2.5 text-xs leading-relaxed text-[var(--muted-foreground)] sm:text-sm">
+                    <span className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* 02 PROJECTS */}
+          <section id="projects" className="mb-16 scroll-mt-16 lg:mb-24 lg:scroll-mt-20">
+            <StickySectionHeading title="Projects" />
+
+            <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by track">
+              {(["All", ...projectCategories] as const).map((category) => {
+                const count =
+                  category === "All"
+                    ? projects.length
+                    : projects.filter((p) => p.category === category).length;
+                const active = activeProjectCategory === category;
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveProjectCategory(category)}
+                    className={
+                      "min-h-[36px] rounded-[6px] border px-3 py-1 text-xs font-medium transition-colors " +
+                      (active
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
+                        : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]")
+                    }
+                  >
+                    {category} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            {filteredProjects.length === 0 ? (
+              <div className="rounded-[8px] border border-dashed border-[var(--border)] p-8 text-center">
+                <p className="text-sm text-[var(--muted-foreground)]">
+                  No projects match the selected filter.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveProjectCategory("All")}
+                  className="mt-3 rounded-[6px] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)]"
+                >
+                  Reset filter
+                </button>
+              </div>
+            ) : (
+              <ol key={activeProjectCategory} className="motion-swap group/list space-y-2">
+                {filteredProjects.map((project) => (
+                  <li key={project.slug}>
+                    <ProjectCard
+                      project={project}
+                      onOpen={(slug) => navigate("projects", slug)}
+                    />
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+
+          {/* 03 CREDENTIALS & STACK */}
+          <section id="credentials" className="mb-16 scroll-mt-16 lg:mb-24 lg:scroll-mt-20">
+            <StickySectionHeading title="Credentials & Stack" />
+
+            <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter credentials by category">
+              {credentialCategories.map((category) => (
                 <button
                   key={category}
-                  onClick={() => handleCategoryChange(category)}
+                  type="button"
+                  onClick={() => setActiveCredCategory(category)}
                   className={
-                    "rounded-full border px-4 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 " +
-                    (activeCertCategory === category
-                      ? "border-[var(--portfolio-accent)] bg-[var(--portfolio-accent)] text-background shadow-[0_0_24px_rgba(118,146,255,0.22)]"
-                      : "border-border bg-card/40 text-muted-foreground hover:border-[var(--portfolio-accent)] hover:text-foreground")
+                    "min-h-[36px] rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-colors " +
+                    (activeCredCategory === category
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
+                      : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]")
                   }
                 >
                   {category}
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className="flex flex-col gap-10 lg:hidden">
-            <div className="relative z-10 reveal">
-              <div className="mb-4 text-sm uppercase tracking-[0.28em] text-[var(--portfolio-accent)]">
-                {activeCertificate.issuer} - {activeCertificate.year}
-              </div>
-              <h2
-                className="text-balance text-[36px] leading-[1.0] tracking-[-0.03em] sm:text-[48px]"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
-              >
-                {activeCertificate.title}
-              </h2>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/82">
-                {activeCertificate.description}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {activeCertificate.tags.map((tag) => (
-                  <span key={tag} className="rounded-full border border-border bg-card/70 px-3 py-1 text-sm text-foreground/90">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={activeCertificate.mediaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group glow-pulse inline-flex items-center gap-3 rounded-2xl bg-[var(--portfolio-accent)] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-background transition-transform hover:-translate-y-0.5"
+            <ol key={activeCredCategory} className="motion-swap group/list space-y-2">
+              {filteredCredentials.map((cred) => (
+                <li
+                  key={cred.index}
+                  className="group relative -mx-4 grid gap-4 rounded-[8px] p-4 transition-all hover:bg-[var(--surface)] sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-55 lg:hover:!opacity-100"
                 >
-                  View certificate
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2 text-sm text-muted-foreground">
-                  <Award className="h-4 w-4 text-[var(--portfolio-accent)]" strokeWidth={1.75} />
-                  {activeCertificate.credential}
-                </span>
-              </div>
-            </div>
-
-            <div key={certAnimKey} className="cert-animate relative mx-auto w-full max-w-[480px] reveal stagger-2">
-              <div className="overflow-hidden rounded-[18px] border-[8px] border-foreground/90 bg-white shadow-[0_24px_64px_rgba(0,0,0,0.38)]">
-                <div className="aspect-[1.42/1] bg-white">
-                  <CertificateMedia certificate={activeCertificate} />
-                </div>
-              </div>
-              <div className="-mt-10 ml-4 max-w-[78%] rounded-md border border-border bg-background/88 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--portfolio-accent)] backdrop-blur">
-                {activeCertificate.issuer} - {activeCertificate.year}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-4 reveal stagger-3">
-              <button
-                onClick={() => goToCertificate(-1)}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground active:scale-95"
-                aria-label="Previous certificate"
-              >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
-              </button>
-              <div className="flex items-center gap-2.5">
-                {filteredCertificates.map((certificate, index) => (
                   <button
-                    key={certificate.index}
-                    onClick={() => handleDotClick(index)}
-                    className={
-                      "h-2 rounded-full transition-all duration-300 " +
-                      (index === activeCertificateIndex
-                        ? "w-8 bg-[var(--portfolio-accent)]"
-                        : "w-2 bg-muted-foreground/45 hover:bg-foreground")
-                    }
-                    aria-label={`Show certificate ${certificate.title}`}
-                  />
-                ))}
-              </div>
-              <button
-                onClick={() => goToCertificate(1)}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground active:scale-95"
-                aria-label="Next certificate"
-              >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
-              </button>
-              <div className="ml-1 text-sm font-semibold uppercase tracking-[0.24em]">
-                <span className="text-[var(--portfolio-accent)]">{String(activeCertificateIndex + 1).padStart(2, "0")}</span>
-                <span className="mx-2 text-muted-foreground">/</span>
-                <span className="text-muted-foreground">{String(filteredCertificates.length).padStart(2, "0")}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden min-h-[720px] items-center gap-14 lg:grid lg:grid-cols-[0.82fr_1.18fr]">
-            <div className="relative z-10 reveal-left">
-              <div className="mb-4 text-sm uppercase tracking-[0.28em] text-[var(--portfolio-accent)]">
-                {activeCertificate.issuer} - {activeCertificate.year}
-              </div>
-              <h2
-                className="max-w-3xl text-balance text-[48px] leading-[0.96] tracking-[-0.03em] md:text-[78px] lg:text-[92px]"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
-              >
-                {activeCertificate.title}
-              </h2>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/82 md:text-xl">
-                {activeCertificate.description}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {activeCertificate.tags.map((tag) => (
-                  <span key={tag} className="rounded-full border border-border bg-card/70 px-4 py-1.5 text-sm text-foreground/90">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href={activeCertificate.mediaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group glow-pulse inline-flex items-center gap-3 rounded-2xl bg-[var(--portfolio-accent)] px-7 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-background transition-transform hover:-translate-y-0.5"
-                >
-                  View certificate
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2 text-sm text-muted-foreground">
-                  <Award className="h-4 w-4 text-[var(--portfolio-accent)]" strokeWidth={1.75} />
-                  {activeCertificate.credential}
-                </span>
-              </div>
-            </div>
-
-            <div className="relative min-h-[440px] lg:min-h-[520px]">
-              <div className="absolute inset-y-8 left-[18%] right-[-18%] hidden md:block">
-                {visibleCertificates.map((certificate, offset) => (
-                  <button
-                    key={certificate.index}
-                    onClick={() => {
-                      const targetIdx = filteredCertificates.findIndex((item) => item.index === certificate.index);
-                      if (targetIdx !== -1) {
-                        setActiveCertificateIndex(targetIdx);
-                        setCertAnimKey((k) => k + 1);
-                      }
-                    }}
-                    className="absolute top-1/2 h-[270px] w-[410px] -translate-y-1/2 overflow-hidden rounded-[18px] border border-foreground/20 bg-white opacity-45 shadow-2xl blur-[1px] transition hover:opacity-70"
-                    style={{
-                      left: `${offset * 230 + 210}px`,
-                      transform: `translateY(-50%) scale(${0.88 - offset * 0.08})`,
-                      zIndex: 4 - offset,
-                    }}
-                    aria-label={`Show ${certificate.title}`}
+                    type="button"
+                    onClick={() => setActivePreviewCred(cred)}
+                    aria-label={`Preview ${cred.title} certificate`}
+                    className="group/thumb relative aspect-[1.42/1] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-white text-left sm:col-span-3 sm:mt-1"
                   >
-                    <CertificateMedia certificate={certificate} compact />
-                  </button>
-                ))}
-              </div>
-
-              <div key={certAnimKey} className="cert-animate relative z-10 mx-auto flex max-w-[640px] flex-col">
-                <div className="overflow-hidden rounded-[22px] border-[10px] border-foreground/90 bg-white shadow-[0_34px_90px_rgba(0,0,0,0.44)]">
-                  <div className="aspect-[1.42/1] bg-white">
-                    <CertificateMedia certificate={activeCertificate} />
-                  </div>
-                </div>
-                <div className="-mt-14 ml-5 max-w-[78%] rounded-md border border-border bg-background/88 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--portfolio-accent)] backdrop-blur">
-                  {activeCertificate.issuer} - {activeCertificate.year}
-                </div>
-              </div>
-
-              <div className="mt-16 flex items-center justify-center gap-5">
-                <button
-                  onClick={() => goToCertificate(-1)}
-                  className="flex h-14 w-14 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground active:scale-95"
-                  aria-label="Previous certificate"
-                >
-                  <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
-                </button>
-                <div className="flex items-center gap-3">
-                  {filteredCertificates.map((certificate, index) => (
-                    <button
-                      key={certificate.index}
-                      onClick={() => handleDotClick(index)}
-                      className={
-                        "h-2.5 rounded-full transition-all duration-300 " +
-                        (index === activeCertificateIndex
-                          ? "w-9 bg-[var(--portfolio-accent)]"
-                          : "w-2.5 bg-muted-foreground/45 hover:bg-foreground")
-                      }
-                      aria-label={`Show certificate ${certificate.title}`}
+                    <img
+                      src={cred.mediaHref}
+                      alt={`${cred.title} certificate preview`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-200 group-hover/thumb:scale-[1.03]"
                     />
-                  ))}
-                </div>
-                <button
-                  onClick={() => goToCertificate(1)}
-                  className="flex h-14 w-14 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground active:scale-95"
-                  aria-label="Next certificate"
-                >
-                  <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
-                </button>
-                <div className="ml-2 text-sm font-semibold uppercase tracking-[0.24em]">
-                  <span className="text-[var(--portfolio-accent)]">{String(activeCertificateIndex + 1).padStart(2, "0")}</span>
-                  <span className="mx-3 text-muted-foreground">/</span>
-                  <span className="text-muted-foreground">{String(filteredCertificates.length).padStart(2, "0")}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+                  </button>
 
-      <section className="border-t border-border bg-card/20">
-        <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-28">
-          <div className="mb-12 flex items-end justify-between gap-6">
-            <div>
-              <div className="mb-4 text-xs uppercase tracking-[0.22em] text-muted-foreground reveal">(04) Writing</div>
-              <h2
-                className="text-balance text-3xl tracking-[-0.02em] md:text-5xl reveal stagger-1"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
-              >
-                From the{" "}
-                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 400 }}>notebook.</span>
+                  <div className="flex min-w-0 flex-col justify-between gap-2.5 sm:col-span-5">
+                    <div>
+                      <div
+                        className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        <span className="text-[var(--accent)]">{cred.year}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Award className="h-3 w-3 text-[var(--accent)]" />
+                          {cred.credentialType}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-1 text-base font-semibold leading-snug text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
+                        {cred.title} · {cred.issuer}
+                      </h3>
+
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                        {cred.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {cred.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-[4px] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]"
+                          style={{ fontFamily: "var(--font-mono)" }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setActivePreviewCred(cred)}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--background)] px-2.5 py-1 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>Preview</span>
+                      </button>
+
+                      <a
+                        href={cred.mediaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link inline-flex min-h-[34px] items-center gap-1 rounded-[6px] px-2 py-1 text-xs text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        <span>Open full</span>
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 border-t border-[var(--border)] pt-8">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--foreground)]">
+                Core Technical Stack
               </h2>
-            </div>
-            <button
-              onClick={() => navigate("blog")}
-              className="group hidden items-center gap-2 text-sm text-muted-foreground hover:text-foreground md:inline-flex reveal stagger-2"
-            >
-              <span className="h-px w-8 bg-border transition-all group-hover:w-12 group-hover:bg-foreground" />
-              all posts
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-
-          {featuredPost ? (
-            <button
-              onClick={() => navigate("blog")}
-              className="group block w-full overflow-hidden rounded-2xl border border-border bg-background p-6 text-left transition-colors hover:bg-card md:p-8 reveal stagger-2"
-            >
-              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-                <div className="max-w-3xl">
-                  <div className="mb-4 flex flex-wrap items-center gap-3">
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-xs"
-                      style={{
-                        background: categoryColors[featuredPost.category] + "18",
-                        color: categoryColors[featuredPost.category],
-                      }}
-                    >
-                      {featuredPost.category}
-                    </span>
-                    <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                      {featuredPost.date}
-                    </span>
-                    <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                      {featuredPost.readingTime}
-                    </span>
+              <div className="space-y-5">
+                {coreCapabilities.map((cap) => (
+                  <div key={cap.index} className="grid gap-2 sm:grid-cols-8 sm:gap-6">
+                    <div className="sm:col-span-3">
+                      <div
+                        className="text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        {cap.index} · {cap.focus}
+                      </div>
+                      <h3 className="mt-0.5 text-sm font-semibold text-[var(--foreground)]">
+                        {cap.title}
+                      </h3>
+                      {cap.proofLink && (
+                        <button
+                          type="button"
+                          onClick={() => navigate(cap.proofLink!.page, cap.proofLink!.slug)}
+                          className="mt-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                        >
+                          {cap.proofLink.label}
+                        </button>
+                      )}
+                    </div>
+                    <div className="sm:col-span-5">
+                      <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                        {cap.description}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {cap.items.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-[4px] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]"
+                            style={{ fontFamily: "var(--font-mono)" }}
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <h3
-                    className="text-2xl tracking-tight md:text-4xl"
-                    style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
-                  >
-                    {featuredPost.title}
-                  </h3>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-                    {featuredPost.excerpt}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {featuredPost.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-foreground/80">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
-                  Read post
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
+                ))}
               </div>
-            </button>
-          ) : (
-            <div className="overflow-hidden rounded-2xl border border-dashed border-border reveal stagger-2">
-              <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
+            </div>
+          </section>
+
+          {/* 04 WRITING & OPEN SOURCE */}
+          <section id="writing" className="mb-12 scroll-mt-16 lg:scroll-mt-20">
+            <StickySectionHeading title="Writing" />
+
+            <ol className="group/list space-y-2">
+              {blogPosts.map((post) => (
+                <li
+                  key={post.slug}
+                  className="group relative -mx-4 grid gap-2 rounded-[8px] p-4 transition-all hover:bg-[var(--surface)] sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-55 lg:hover:!opacity-100"
+                >
+                  <div
+                    className="pt-0.5 text-xs text-[var(--muted-foreground)] sm:col-span-2"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {post.date}
+                  </div>
+                  <div className="sm:col-span-6">
+                    <div
+                      className="text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      {post.category} · {post.readingTime}
+                    </div>
+                    <h3 className="mt-1 text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
+                      {post.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                      {post.excerpt}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => navigate("blog", post.slug)}
+                        className="inline-flex min-h-[36px] items-center rounded-[6px] bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
+                      >
+                        Read writeup
+                      </button>
+                      {post.proofHref && (
+                        <a
+                          href={post.proofHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--background)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>Full PDF Report</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+
+              {competitions.map((comp) => (
+                <li
+                  key={comp.index}
+                  className="group relative -mx-4 grid gap-2 rounded-[8px] p-4 transition-all hover:bg-[var(--surface)] sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-55 lg:hover:!opacity-100"
+                >
+                  <div
+                    className="pt-0.5 text-xs text-[var(--muted-foreground)] sm:col-span-2"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {comp.year} · {comp.batch}
+                  </div>
+                  <div className="sm:col-span-6">
+                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] sm:text-base">
+                      {comp.name}
+                    </h3>
+                    <ul className="mt-2 space-y-1">
+                      {comp.highlights.map((h) => (
+                        <li key={h} className="flex gap-2 text-xs leading-relaxed text-[var(--muted-foreground)] sm:text-sm">
+                          <span className="mt-1.5 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--accent)]" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 border-t border-[var(--border)] pt-8">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--foreground)]">
+                  Public GitHub Repositories
+                </h2>
+                <a
+                  href={siteConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  <span>{siteConfig.githubHandle}</span>
+                </a>
+              </div>
+              <ol className="group/list grid gap-3 sm:grid-cols-2">
+                {githubRepos.map((repo) => (
+                  <li key={repo.name}>
+                    <a
+                      href={repo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link group block rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-4 transition-all hover:border-[var(--border-strong)] lg:group-hover/list:opacity-55 lg:hover:!opacity-100"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)]"
+                          style={{ fontFamily: "var(--font-mono)" }}
+                        >
+                          {repo.name}
+                        </span>
+                        <ExternalLink className="h-3.5 w-3.5 text-[var(--muted-foreground)] transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      </div>
+                      <div
+                        className="mt-1 text-[11px] text-[var(--accent)]"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        {repo.stack}
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted-foreground)]">
+                        {repo.summary}
+                      </p>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <SharedFooter />
+        </main>
+      </div>
+
+      {activePreviewCred && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-preview-title"
+          onClick={() => setActivePreviewCred(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="motion-swap w-full max-w-3xl overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--background)] shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-3.5">
+              <div className="min-w-0">
                 <div
-                  className="text-4xl tracking-tight text-foreground/15"
-                  style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
+                  className="text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]"
+                  style={{ fontFamily: "var(--font-mono)" }}
                 >
-                  &ldquo;&rdquo;
+                  {activePreviewCred.issuer} · {activePreviewCred.year}
                 </div>
-                <p
-                  className="text-lg text-muted-foreground"
-                  style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
+                <h3 id="cert-preview-title" className="truncate text-sm font-semibold text-[var(--foreground)] sm:text-base">
+                  {activePreviewCred.title}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={activePreviewCred.mediaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]"
                 >
-                  First post loading&hellip;
-                </p>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Open full</span>
+                </a>
                 <button
-                  onClick={() => navigate("blog")}
-                  className="group mt-2 inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                  type="button"
+                  onClick={() => setActivePreviewCred(null)}
+                  aria-label="Close certificate preview"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
                 >
-                  Go to the blog
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
-          )}
 
-          <div className="mt-8 flex justify-center md:hidden reveal stagger-3">
-            <button
-              onClick={() => navigate("blog")}
-              className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-            >
-              <span className="h-px w-8 bg-border transition-all group-hover:w-12 group-hover:bg-foreground" />
-              all posts
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
+            <div className="bg-white p-3 sm:p-5">
+              <img
+                src={activePreviewCred.mediaHref}
+                alt={`${activePreviewCred.title} certificate`}
+                className="max-h-[75vh] w-full object-contain"
+              />
+            </div>
           </div>
         </div>
-      </section>
-
-      <SharedFooter />
-    </>
-  );
-}
-
-function CertificateMedia({
-  certificate,
-  compact = false,
-}: {
-  certificate: (typeof certificates)[number];
-  compact?: boolean;
-}) {
-  if (certificate.mediaType === "image") {
-    return (
-      <img
-        src={certificate.mediaHref}
-        alt={`${certificate.title} certificate`}
-        className="h-full w-full object-cover"
-        loading="lazy"
-        decoding="async"
-      />
-    );
-  }
-
-  return (
-    <object
-      data={`${certificate.mediaHref}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-      type="application/pdf"
-      aria-label={`${certificate.title} certificate preview`}
-      className={"h-full w-full bg-white " + (compact ? "pointer-events-none" : "")}
-    >
-      <div className="flex h-full w-full items-center justify-center bg-white p-8 text-center text-sm text-slate-700">
-        {certificate.title}
-      </div>
-    </object>
+      )}
+    </div>
   );
 }

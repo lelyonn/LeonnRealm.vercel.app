@@ -5,14 +5,21 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, '../public');
 
-const baseUrl = 'https://leonnrealm.vercel.app';
+const baseUrl = 'https://www.leonnrealm.my.id';
 const currentDate = new Date().toISOString().split('T')[0];
 
 const routes = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/projects', priority: '0.95', changefreq: 'weekly' },
+  { path: '/projects/academic-task-management-system', priority: '0.85', changefreq: 'monthly' },
+  { path: '/projects/homelab-mini-soc-hybrid', priority: '0.85', changefreq: 'monthly' },
+  { path: '/projects/sif-2026-e-ticketing-platform', priority: '0.85', changefreq: 'monthly' },
+  { path: '/projects/deception-honeypot-intelligence-platform', priority: '0.85', changefreq: 'monthly' },
+  { path: '/projects/pt-vulnapp-pentest-assessment', priority: '0.85', changefreq: 'monthly' },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
-  { path: '/projects', priority: '0.9', changefreq: 'weekly' },
-  { path: '/blog', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog', priority: '0.8', changefreq: 'weekly' },
+  { path: '/blog/hybrid-mini-soc-architecture', priority: '0.8', changefreq: 'monthly' },
+  { path: '/blog/cyber-academy-penetration-testing-challenge', priority: '0.75', changefreq: 'monthly' },
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
