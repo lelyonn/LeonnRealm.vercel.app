@@ -281,7 +281,7 @@ export const projects: ProjectCaseStudy[] = [
     role: "Backend Engineer (Event Committee)",
     year: "2026",
     blurb:
-      "Production seminar registration and automated e-ticketing backend for Smart IT Festival 2026, handling multi-session validation, unique ticket generation, Google Sheets sync, and transactional email delivery.",
+      "Production seminar registration and automated e-ticketing backend for Smart IT Festival 2026 (~500 registered participants), handling multi-session validation, unique ticket generation, Google Sheets sync, and transactional email delivery.",
     problem:
       "Campus-scale national seminars require reliable registration across multiple sessions without duplicate ticket codes, malformed submissions, or manual spreadsheet copying by the committee.",
     architecture: [
@@ -297,7 +297,7 @@ export const projects: ProjectCaseStudy[] = [
       "Integrated Google Sheets API as the operational datastore instead of building a separate admin CRUD dashboard so non-technical committee staff could verify check-ins immediately.",
     ],
     outcomes: [
-      "Deployed and operated live for Smart IT Festival 2026 (Himasif UNS).",
+      "Deployed and operated live for Smart IT Festival 2026 (Himasif UNS), processing ~500 registered participants synced to the committee check-in spreadsheet.",
       "Eliminated manual ticket generation and participant data entry across multi-day seminar sessions.",
     ],
     tags: ["Next.js", "TypeScript", "Zod", "Google Sheets API", "Transactional Email"],
@@ -494,7 +494,7 @@ export const leadershipSummary = {
   summary:
     "Alongside engineering and security labs, campus leadership and live event hosting sharpened how I explain complex risks and coordinate cross-functional execution.",
   points: [
-    "Engineered the registration and automated e-ticketing backend as part of the Smart IT Festival 2026 (Himasif UNS) committee.",
+    "Engineered the registration and automated e-ticketing backend for Smart IT Festival 2026 (Himasif UNS), processing ~500 registered participants.",
     "Served as MC and presenter across student association programs, department events, and technical workshops, translating technical topics clearly for mixed audiences.",
     "Active collaborator in team-based software builds and live music performance settings that demand preparation, timing, and calm execution.",
   ],
