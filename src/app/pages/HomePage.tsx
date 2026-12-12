@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Award, ExternalLink, Eye, FileText, Github, X } from "lucide-react";
 import {
   blogPosts,
-  competitions,
   coreCapabilities,
   credentials,
   githubRepos,
@@ -391,10 +390,15 @@ export function HomePage({
                   </div>
                   <div className="sm:col-span-6">
                     <div
-                      className="text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]"
+                      className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      {post.category} · {post.readingTime}
+                      <span>{post.category} · {post.readingTime}</span>
+                      {post.eventBadge && (
+                        <span className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-[var(--foreground)]">
+                          {post.eventBadge}
+                        </span>
+                      )}
                     </div>
                     <h3 className="mt-1 text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
                       {post.title}
@@ -422,33 +426,6 @@ export function HomePage({
                         </a>
                       )}
                     </div>
-                  </div>
-                </li>
-              ))}
-
-              {competitions.map((comp) => (
-                <li
-                  key={comp.index}
-                  className="group relative -mx-4 grid gap-2 rounded-[8px] p-4 transition-all hover:bg-[var(--surface)] sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-55 lg:hover:!opacity-100"
-                >
-                  <div
-                    className="pt-0.5 text-xs text-[var(--muted-foreground)] sm:col-span-2"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    {comp.year} · {comp.batch}
-                  </div>
-                  <div className="sm:col-span-6">
-                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] sm:text-base">
-                      {comp.name}
-                    </h3>
-                    <ul className="mt-2 space-y-1">
-                      {comp.highlights.map((h) => (
-                        <li key={h} className="flex gap-2 text-xs leading-relaxed text-[var(--muted-foreground)] sm:text-sm">
-                          <span className="mt-1.5 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--accent)]" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </li>
               ))}

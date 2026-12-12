@@ -8,6 +8,7 @@ import awsCloudFoundationsWebp from "@/imports/certificates/cloudfoundations.web
 import ccnaIntroductionWebp from "@/imports/certificates/CCNA.webp";
 import databaseDesignWebp from "@/imports/certificates/database-design-english.webp";
 import itEssentialsWebp from "@/imports/certificates/ITessen.webp";
+import industrialIotEnergyWebp from "@/imports/certificates/industrial-iot-energy.webp";
 import redHatWebp from "@/imports/certificates/redhat.webp";
 import operatingSystemWebp from "@/imports/certificates/Sistemoperasi.webp";
 import sifLogo from "@/imports/LogoSIF26.svg";
@@ -50,9 +51,9 @@ export const proofMetrics = [
     detail: "Loki + Grafana + CrowdSec + Tailscale ACL across Proxmox VE & Public VPS",
   },
   {
-    label: "Security Assessment",
+    label: "Pentest Competition",
     value: "10 Findings Audited",
-    detail: "PT Vulnapp grey-box pentest with CVSS risk rating & remediation plan",
+    detail: "Cyber Academy Batch 2 writeup on PT Vulnapp with CVSS risk rating & remediation",
   },
   {
     label: "Verified Foundations",
@@ -342,47 +343,8 @@ export const projects: ProjectCaseStudy[] = [
     live: null,
   },
   {
-    slug: "pt-vulnapp-pentest-assessment",
-    n: "05",
-    title: "PT Vulnapp Grey-Box Penetration Test",
-    category: "Cyber Security",
-    featured: true,
-    role: "Penetration Tester (Challenge Assessment)",
-    year: "2026",
-    blurb:
-      "Structured grey-box web application assessment on PT Vulnapp uncovering 10 security findings (4 Critical, 2 High, 3 Medium, 1 Low) including SQLi login bypass, unrestricted file upload, and IDOR, delivered with CVSS scoring and remediation.",
-    problem:
-      "Evaluate an exposed job portal web application for exploitable flaws across authentication, database queries, access control, file handling, and session lifecycle.",
-    architecture: [
-      "5-phase engagement workflow: reconnaissance & mapping -> Burp Suite request interception -> parameter fuzzing & PoC exploitation -> CVSS risk scoring -> remediation reporting.",
-      "Assessed login flows, job search endpoints, file upload handlers, job ID access controls, logout/session termination, and Nginx response headers.",
-    ],
-    securityHighlights: [
-      "4 Critical findings: SQL Injection (Login Bypass, Error-Based, Time-Based Blind) and Sensitive Data Exposure.",
-      "2 High findings: Unrestricted File Upload (arbitrary stored file) and IDOR (Job Enumeration).",
-      "3 Medium & 1 Low findings: Insecure Session Termination, Weak Password Policy, Missing Security Headers, and Nginx Version Disclosure.",
-    ],
-    tradeoffs: [
-      "Documented reproducible PoCs paired with concrete developer remediations (parameterized queries, strict MIME/extension allowlists, server-side object authorization) rather than exploit logs alone.",
-    ],
-    outcomes: [
-      "Delivered a complete, client-ready technical penetration test report in PDF format.",
-      "Published sanitized public summary and methodology writeup on this site.",
-    ],
-    tags: ["Web AppSec", "Burp Suite", "OWASP Top 10", "CVSS Scoring", "Pentest Report"],
-    visualSummary: [
-      "4 Critical: SQLi (Login Bypass, Error-Based, Time-Based Blind) & Sensitive Data Exposure",
-      "2 High: Unrestricted File Upload & IDOR Job Enumeration",
-      "3 Medium / 1 Low: Session Termination, Password Policy, Security Headers & Info Disclosure",
-    ],
-    credit: "Full PDF Report Attached",
-    github: null,
-    live: null,
-    reportHref: pentestReportPdf,
-  },
-  {
     slug: "church-profile-website",
-    n: "06",
+    n: "05",
     title: "Church Profile Website",
     category: "Client & Archive",
     featured: false,
@@ -467,6 +429,18 @@ export const credentials: Credential[] = [
   },
   {
     index: "03",
+    title: "Industrial IoT and Control Systems in Energy",
+    issuer: "Cisco Networking Academy · UNS",
+    year: "2026",
+    category: "Networking & Security",
+    description:
+      "Industrial IoT architectures, OT/ICS telemetry, sensor-to-cloud connectivity, and operational security fundamentals for energy control systems.",
+    tags: ["Industrial IoT", "ICS / OT", "Cisco"],
+    credentialType: "Course certificate",
+    mediaHref: industrialIotEnergyWebp,
+  },
+  {
+    index: "04",
     title: "Red Hat System Administration",
     issuer: "Red Hat Academy",
     year: "2025",
@@ -478,7 +452,7 @@ export const credentials: Credential[] = [
     mediaHref: redHatWebp,
   },
   {
-    index: "04",
+    index: "05",
     title: "Database Design",
     issuer: "Oracle Academy",
     year: "2026",
@@ -490,7 +464,7 @@ export const credentials: Credential[] = [
     mediaHref: databaseDesignWebp,
   },
   {
-    index: "05",
+    index: "06",
     title: "Operating Systems Fundamentals",
     issuer: "Universitas Sebelas Maret",
     year: "2025",
@@ -502,7 +476,7 @@ export const credentials: Credential[] = [
     mediaHref: operatingSystemWebp,
   },
   {
-    index: "06",
+    index: "07",
     title: "IT Essentials",
     issuer: "Cisco Networking Academy",
     year: "2025",
@@ -574,12 +548,13 @@ The full 14-page implementation report with topology diagrams, sanitized configs
     slug: "cyber-academy-penetration-testing-challenge",
     title: "Web Vulnerability Writeup: Cyber Academy's PT Vulnapp Challenge",
     date: "17-04-2026",
-    category: "CTF Writeup",
+    category: "Pentest Writeup",
+    eventBadge: "Cyber Academy Pentest Competition · Batch 2 (2026)",
     excerpt:
-      "A grey-box penetration testing writeup on PT Vulnapp covering 10 findings across SQL injection, unrestricted file upload, IDOR, CVSS scoring, and remediation.",
+      "Competition penetration testing writeup on PT Vulnapp covering 10 findings across SQL injection, unrestricted file upload, IDOR, CVSS scoring, and remediation.",
     readingTime: "4 min",
-    tags: ["Web AppSec", "Pentest", "OWASP Top 10"],
-    content: `This writeup summarizes my penetration testing report for **PT Vulnapp**, a vulnerable job portal web application assessed during the Cyber Academy Penetration Testing Challenge.
+    tags: ["Web AppSec", "Pentest", "OWASP Top 10", "Competition Writeup"],
+    content: `This writeup documents my submission for the **Cyber Academy Penetration Testing Competition (Batch 2 · 2026)**, targeting **PT Vulnapp**, a vulnerable job portal web application provided for the challenge.
 
 The assessment was conducted on 17-18 April 2026 using a grey-box testing approach to identify, validate, and document security weaknesses impacting application confidentiality, integrity, and availability.
 
@@ -644,6 +619,7 @@ export const githubRepos: RepoHighlight[] = [
 ];
 
 export const categoryColors: Record<BlogPost["category"], string> = {
+  "Pentest Writeup": "#7692ff",
   "CTF Writeup": "#7692ff",
   "Bug Bounty": "#7fa67a",
   Research: "#8a9fc8",

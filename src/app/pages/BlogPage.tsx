@@ -61,6 +61,14 @@ export function BlogPage({
           <span>{post.date}</span>
           <span>·</span>
           <span>{post.readingTime}</span>
+          {post.eventBadge && (
+            <>
+              <span>·</span>
+              <span className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--foreground)]">
+                {post.eventBadge}
+              </span>
+            </>
+          )}
         </div>
 
         <h1 className="text-3xl font-bold tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">

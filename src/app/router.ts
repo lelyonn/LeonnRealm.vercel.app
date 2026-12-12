@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Page, RouteState } from "./types";
 
+const legacyRedirects: Record<string, RouteState> = {
+  "/projects/pt-vulnapp-pentest-assessment": {
+    page: "blog",
+    slug: "cyber-academy-penetration-testing-challenge",
+  },
+};
+
 function parsePath(rawPath: string): RouteState {
   const cleaned = rawPath.replace(/^#/, "").replace(/\/+$/, "") || "/";
+  const lowerCleaned = cleaned.toLowerCase();
+  if (legacyRedirects[lowerCleaned]) {
+    return legacyRedirects[lowerCleaned];
+  }
+
   const segments = cleaned.split("/").filter(Boolean);
 
   if (segments.length === 0) return { page: "home", slug: null };
@@ -23,7 +35,12 @@ function resolveRoute(): RouteState {
     if (hash && hash.startsWith("#/")) {
       return parsePath(hash);
     }
-    return parsePath(window.location.pathname);
+    const resolved = parsePath(window.location.pathname);
+    const cleanedPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+    if (legacyRedirects[cleanedPath]) {
+      window.history.replaceState({}, "", buildHref(resolved.page, resolved.slug));
+    }
+    return resolved;
   } catch {
     return { page: "home", slug: null };
   }

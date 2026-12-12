@@ -91,7 +91,8 @@ export type BlogPost = {
   slug: string;
   title: string;
   date: string;
-  category: "CTF Writeup" | "Bug Bounty" | "Research" | "Engineering";
+  category: "Pentest Writeup" | "CTF Writeup" | "Bug Bounty" | "Research" | "Engineering";
+  eventBadge?: string;
   excerpt: string;
   readingTime: string;
   tags: string[];
