@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Check, Copy, FileText, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
-import portraitPhoto from "@/imports/fotoleon.webp";
 import { siteConfig } from "../../data/portfolio";
 import type { Theme } from "../../hooks/useTheme";
 
@@ -40,20 +39,13 @@ export function SidebarRail({
     <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-20">
       <div>
         <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <img
-              src={portraitPhoto}
-              alt={siteConfig.name}
-              className="h-14 w-14 flex-shrink-0 rounded-[10px] border border-[var(--border)] object-cover object-top sm:h-16 sm:w-16"
-            />
-            <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-[-0.03em] text-[var(--foreground)] sm:text-4xl">
-                {siteConfig.name}
-              </h1>
-              <p className="mt-1 text-sm font-medium text-[var(--accent)] sm:text-base">
-                {siteConfig.roleTitle}
-              </p>
-            </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold tracking-[-0.03em] text-[var(--foreground)] sm:text-4xl">
+              {siteConfig.name}
+            </h1>
+            <p className="mt-1 text-sm font-medium text-[var(--accent)] sm:text-base">
+              {siteConfig.roleTitle}
+            </p>
           </div>
 
           <button
