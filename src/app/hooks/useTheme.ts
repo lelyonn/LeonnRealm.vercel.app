@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "portfolio-theme";
+const STORAGE_KEY = "portfolio-theme-v2";
 
 function getInitialTheme(): Theme {
   try {
@@ -11,7 +11,7 @@ function getInitialTheme(): Theme {
   } catch {
     // Ignore storage access errors
   }
-  return "dark";
+  return "light";
 }
 
 export function useTheme() {
@@ -29,7 +29,7 @@ export function useTheme() {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#FAFAF8" : "#0E1116");
+      metaTheme.setAttribute("content", theme === "light" ? "#F5F7FA" : "#111827");
     }
   }, [theme]);
 

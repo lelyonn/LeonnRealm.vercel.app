@@ -1,4 +1,9 @@
-export type Page = "home" | "about" | "projects" | "blog";
+export type Language = "id" | "en";
+
+export type LocalizedText = Record<Language, string>;
+export type LocalizedList = Record<Language, string[]>;
+
+export type Page = "home" | "about" | "projects" | "blog" | "certificates";
 
 export type RouteState = {
   page: Page;
@@ -12,50 +17,64 @@ export type ProjectCategory =
 
 export type CapabilityGroup = {
   index: string;
-  title: string;
-  focus: string;
-  description: string;
+  title: LocalizedText;
+  focus: LocalizedText;
+  description: LocalizedText;
   items: string[];
-  proofLink?: { label: string; page: Page; slug?: string };
+  proofLink?: { label: LocalizedText; page: Page; slug?: string };
 };
 
 export type ProjectCaseStudy = {
   slug: string;
   n: string;
-  title: string;
+  title: LocalizedText;
   category: ProjectCategory;
   featured: boolean;
-  role: string;
+  role: LocalizedText;
   year: string;
-  blurb: string;
-  problem: string;
-  architecture: string[];
-  securityHighlights: string[];
-  tradeoffs: string[];
-  outcomes: string[];
+  blurb: LocalizedText;
+  problem: LocalizedText;
+  architecture: LocalizedList;
+  securityHighlights: LocalizedList;
+  tradeoffs: LocalizedList;
+  outcomes: LocalizedList;
   tags: string[];
   image?: string;
   imageFit?: "cover" | "contain";
   imageBg?: "dark" | "light";
-  visualSummary?: string[];
-  credit: string;
+  visualSummary?: LocalizedList;
+  credit: LocalizedText;
   github: string | null;
   live: string | null;
+  apiUrl?: string | null;
   reportHref?: string | null;
-  reportNote?: string;
-  demoNote?: string;
+  reportNote?: LocalizedText;
+  demoNote?: LocalizedText;
+  stackLayers?: {
+    layer: LocalizedText;
+    tech: string;
+    host: string;
+  }[];
+  verificationMetrics?: {
+    metric: LocalizedText;
+    result: LocalizedText;
+  }[];
+  gallery?: {
+    src: string;
+    caption: LocalizedText;
+  }[];
   benchmarks?: {
     node: string;
     service: string;
-    role: string;
+    role: LocalizedText;
     cpu: string;
     memory: string;
   }[];
   modules?: {
     module: string;
-    topic: string;
-    activity: string;
-    verification: string;
+    topic: LocalizedText;
+    activity: LocalizedText;
+    verification: LocalizedText;
   }[];
 };
 
@@ -67,9 +86,10 @@ export type Credential = {
   issuer: string;
   year: string;
   category: CredentialCategory;
-  description: string;
+  featured?: boolean;
+  description: LocalizedText;
   tags: string[];
-  credentialType: string;
+  credentialType: LocalizedText;
   mediaHref: string;
 };
 
@@ -89,14 +109,14 @@ export type Competition = {
 
 export type BlogPost = {
   slug: string;
-  title: string;
+  title: LocalizedText;
   date: string;
   category: "Pentest Writeup" | "CTF Writeup" | "Bug Bounty" | "Research" | "Engineering";
-  eventBadge?: string;
-  excerpt: string;
-  readingTime: string;
+  eventBadge?: LocalizedText;
+  excerpt: LocalizedText;
+  readingTime: LocalizedText;
   tags: string[];
-  content?: string;
+  content?: LocalizedText;
   proofHref?: string;
 };
 
@@ -104,5 +124,5 @@ export type RepoHighlight = {
   name: string;
   href: string;
   stack: string;
-  summary: string;
+  summary: LocalizedText;
 };

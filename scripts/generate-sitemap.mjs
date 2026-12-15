@@ -11,10 +11,13 @@ const currentDate = new Date().toISOString().split('T')[0];
 const routes = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/projects', priority: '0.95', changefreq: 'weekly' },
+  { path: '/projects/invenio-broadcast-inventory-system', priority: '0.85', changefreq: 'monthly' },
+  { path: '/projects/etiket-cepat', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/academic-task-management-system', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/homelab-mini-soc-hybrid', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/sif-2026-e-ticketing-platform', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/deception-honeypot-intelligence-platform', priority: '0.85', changefreq: 'monthly' },
+  { path: '/certificates', priority: '0.8', changefreq: 'monthly' },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog', priority: '0.8', changefreq: 'weekly' },
   { path: '/blog/hybrid-mini-soc-architecture', priority: '0.8', changefreq: 'monthly' },

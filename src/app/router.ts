@@ -25,6 +25,7 @@ function parsePath(rawPath: string): RouteState {
   if (head === "about") return { page: "about", slug: null };
   if (head === "projects") return { page: "projects", slug };
   if (head === "blog") return { page: "blog", slug };
+  if (head === "certificates") return { page: "certificates", slug: null };
 
   return { page: "home", slug: null };
 }
@@ -47,9 +48,23 @@ function resolveRoute(): RouteState {
 }
 
 export function buildHref(page: Page, slug?: string | null): string {
-  if (page === "home") return "/";
-  if (slug) return `/${page}/${encodeURIComponent(slug)}`;
-  return `/${page}`;
+  const base =
+    page === "home"
+      ? "/"
+      : slug
+        ? `/${page}/${encodeURIComponent(slug)}`
+        : `/${page}`;
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const langParam = params.get("lang");
+    if (langParam === "id" || langParam === "en") {
+      return `${base}?lang=${langParam}`;
+    }
+  } catch {
+    // Ignore search param errors
+  }
+  return base;
 }
 
 export function useRoute() {

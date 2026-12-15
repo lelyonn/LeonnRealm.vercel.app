@@ -14,7 +14,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-xs text-[var(--accent)]"
+          className="rounded-[4px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs text-[var(--accent)]"
           style={{ fontFamily: "var(--font-mono)" }}
         >
           {part.slice(1, -1)}
@@ -123,7 +123,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border)] bg-[var(--background)]">
+            <tbody className="divide-y divide-[var(--border)] bg-[var(--surface)]">
               {rows.map((row, rIdx) => (
                 <tr key={rIdx} className="hover:bg-[var(--surface)]">
                   {row.map((cell, cIdx) => {
@@ -159,7 +159,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
         i += 1;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="my-4 space-y-2 text-sm leading-relaxed text-[var(--muted-foreground)] md:text-base">
+        <ul key={`ul-${i}`} className="my-4 space-y-2 text-sm leading-relaxed text-[var(--body-foreground)] md:text-base">
           {items.map((item, idx) => (
             <li key={idx} className="flex gap-3">
               <span className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--accent)]" />
@@ -178,7 +178,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
         i += 1;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-[var(--muted-foreground)] md:text-base">
+        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-[var(--body-foreground)] md:text-base">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
           ))}
@@ -202,7 +202,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="my-4 text-sm leading-[1.8] text-[var(--muted-foreground)] md:text-base">
+      <p key={`p-${i}`} className="my-4 text-sm leading-[1.8] text-[var(--body-foreground)] md:text-base">
         {renderInline(paraLines.join(" "))}
       </p>
     );
