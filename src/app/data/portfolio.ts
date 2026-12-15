@@ -76,6 +76,15 @@ export const uiCopy: Record<
       credentials: string;
       writing: string;
     };
+    navShort: {
+      about: string;
+      projects: string;
+      credentials: string;
+      writing: string;
+    };
+    backShort: string;
+    showAllProjects: string;
+    showLessProjects: string;
     copyEmail: string;
     emailCopied: string;
     downloadCv: string;
@@ -144,6 +153,15 @@ export const uiCopy: Record<
       credentials: "Sertifikat & Stack",
       writing: "Tulisan",
     },
+    navShort: {
+      about: "Tentang",
+      projects: "Proyek",
+      credentials: "Sertifikat",
+      writing: "Tulisan",
+    },
+    backShort: "Kembali",
+    showAllProjects: "Lihat semua proyek",
+    showLessProjects: "Tampilkan lebih sedikit",
     copyEmail: "Salin email",
     emailCopied: "Email disalin",
     downloadCv: "Unduh CV",
@@ -211,6 +229,15 @@ export const uiCopy: Record<
       credentials: "Credentials & Stack",
       writing: "Writing",
     },
+    navShort: {
+      about: "About",
+      projects: "Projects",
+      credentials: "Credentials",
+      writing: "Writing",
+    },
+    backShort: "Back",
+    showAllProjects: "See all projects",
+    showLessProjects: "Show fewer projects",
     copyEmail: "Copy email",
     emailCopied: "Email copied",
     downloadCv: "Download CV",

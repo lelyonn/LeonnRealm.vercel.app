@@ -20,14 +20,6 @@ import { SharedFooter } from "../components/layout/SharedFooter";
 import { hubSectionIds, SidebarRail, type HubSectionId } from "../components/layout/SidebarRail";
 import { ProjectCard } from "../components/projects/ProjectCard";
 
-function StickySectionHeading({ title }: { title: string }) {
-  return (
-    <div className="sticky top-0 z-20 -mx-6 mb-4 border-b border-[var(--border)] bg-[var(--background)]/95 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] backdrop-blur-sm md:-mx-12 md:px-12 lg:sr-only">
-      {title}
-    </div>
-  );
-}
-
 export function HomePage({
   navigate,
   initialSection,
@@ -46,12 +38,33 @@ export function HomePage({
   const [activeSection, setActiveSection] = useState<HubSectionId>(initialSection ?? "about");
   const [activeProjectCategory, setActiveProjectCategory] = useState<"All" | ProjectCategory>("All");
   const [activePreviewCred, setActivePreviewCred] = useState<Credential | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showAllMobileProjects, setShowAllMobileProjects] = useState(false);
   const copy = uiCopy[lang];
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const filteredProjects =
     activeProjectCategory === "All"
       ? projects
       : projects.filter((p) => p.category === activeProjectCategory);
+
+  const shouldCapMobileProjects =
+    isMobile &&
+    activeProjectCategory === "All" &&
+    !showAllMobileProjects &&
+    filteredProjects.length > 4;
+
+  const visibleProjects = shouldCapMobileProjects
+    ? filteredProjects.slice(0, 4)
+    : filteredProjects;
 
   const highlightedCredentials = credentials.filter((c) => c.featured);
 
@@ -94,7 +107,7 @@ export function HomePage({
 
   return (
     <div className="min-h-screen text-[var(--foreground)]">
-      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:flex lg:justify-between lg:gap-12 lg:px-16 lg:py-0">
+      <div className="mx-auto min-h-screen max-w-screen-xl px-4 py-6 sm:px-8 sm:py-10 md:px-10 lg:flex lg:justify-between lg:gap-12 lg:px-16 lg:py-0">
         <SidebarRail
           activeSection={activeSection}
           onJump={jumpToSection}
@@ -104,10 +117,39 @@ export function HomePage({
           onToggleTheme={onToggleTheme}
         />
 
-        <main className="min-w-0 pt-12 lg:w-[56%] lg:py-16">
+        <main className="min-w-0 pt-8 md:pt-10 lg:w-[56%] lg:py-16">
+          <nav
+            aria-label="Mobile section navigation"
+            className="sticky top-0 z-30 -mx-4 mb-6 border-y border-[var(--border)] bg-[var(--background)]/95 px-4 py-2 backdrop-blur-sm sm:-mx-8 sm:px-8 md:-mx-10 md:px-10 lg:hidden"
+          >
+            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+              {hubSectionIds.map((id) => {
+                const isActive = activeSection === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => jumpToSection(id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={
+                      "min-h-[44px] flex-shrink-0 whitespace-nowrap rounded-[8px] px-3.5 py-2 text-xs font-semibold transition-colors " +
+                      (isActive
+                        ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
+                        : "text-[var(--body-foreground)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]")
+                    }
+                  >
+                    {copy.navShort[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
           {/* 01 ABOUT */}
-          <section id="about" className="mb-16 scroll-mt-16 lg:mb-20 lg:scroll-mt-20">
-            <StickySectionHeading title={copy.nav.about} />
+          <section id="about" className="mb-14 scroll-mt-20 lg:mb-20 lg:scroll-mt-20">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)] lg:sr-only">
+              {copy.nav.about}
+            </h2>
 
             <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] sm:p-6">
               <div className="space-y-4 text-sm leading-relaxed text-[var(--body-foreground)] sm:text-[15px]">
@@ -152,8 +194,10 @@ export function HomePage({
           </section>
 
           {/* 02 PROJECTS */}
-          <section id="projects" className="mb-16 scroll-mt-16 lg:mb-20 lg:scroll-mt-20">
-            <StickySectionHeading title={copy.nav.projects} />
+          <section id="projects" className="mb-14 scroll-mt-20 lg:mb-20 lg:scroll-mt-20">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)] lg:sr-only">
+              {copy.nav.projects}
+            </h2>
 
             <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={copy.filterProjectsAria}>
               {(["All", ...projectCategories] as const).map((category) => {
@@ -169,7 +213,10 @@ export function HomePage({
                   <button
                     key={category}
                     type="button"
-                    onClick={() => setActiveProjectCategory(category)}
+                    onClick={() => {
+                      setActiveProjectCategory(category);
+                      setShowAllMobileProjects(false);
+                    }}
                     className={
                       "min-h-[44px] rounded-[8px] border px-3.5 py-2 text-xs font-medium transition-colors " +
                       (active
@@ -197,23 +244,43 @@ export function HomePage({
                 </button>
               </div>
             ) : (
-              <ol key={activeProjectCategory} className="motion-swap space-y-4">
-                {filteredProjects.map((project) => (
-                  <li key={project.slug}>
-                    <ProjectCard
-                      project={project}
-                      lang={lang}
-                      onOpen={(slug) => navigate("projects", slug)}
-                    />
-                  </li>
-                ))}
-              </ol>
+              <>
+                <ol key={`${activeProjectCategory}-${showAllMobileProjects}`} className="motion-swap space-y-4">
+                  {visibleProjects.map((project) => (
+                    <li key={project.slug}>
+                      <ProjectCard
+                        project={project}
+                        lang={lang}
+                        onOpen={(slug) => navigate("projects", slug)}
+                      />
+                    </li>
+                  ))}
+                </ol>
+
+                {isMobile && activeProjectCategory === "All" && filteredProjects.length > 4 && (
+                  <div className="mt-5 sm:hidden">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllMobileProjects((prev) => !prev)}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--foreground)] shadow-[var(--card-shadow)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <span>
+                        {showAllMobileProjects
+                          ? copy.showLessProjects
+                          : `${copy.showAllProjects} (${filteredProjects.length})`}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </section>
 
           {/* 03 CREDENTIALS & STACK */}
-          <section id="credentials" className="mb-16 scroll-mt-16 lg:mb-20 lg:scroll-mt-20">
-            <StickySectionHeading title={copy.nav.credentials} />
+          <section id="credentials" className="mb-14 scroll-mt-20 lg:mb-20 lg:scroll-mt-20">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)] lg:sr-only">
+              {copy.nav.credentials}
+            </h2>
 
             <p className="mb-5 text-sm leading-relaxed text-[var(--body-foreground)]">
               {copy.credentialsSubtitle}
@@ -363,8 +430,10 @@ export function HomePage({
           </section>
 
           {/* 04 WRITING & OPEN SOURCE */}
-          <section id="writing" className="mb-12 scroll-mt-16 lg:scroll-mt-20">
-            <StickySectionHeading title={copy.nav.writing} />
+          <section id="writing" className="mb-12 scroll-mt-20 lg:scroll-mt-20">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)] lg:sr-only">
+              {copy.nav.writing}
+            </h2>
 
             <ol className="space-y-4">
               {blogPosts.map((post) => (

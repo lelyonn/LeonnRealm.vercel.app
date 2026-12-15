@@ -27,14 +27,15 @@ export function BlogPage({
   return (
     <div className="min-h-screen text-[var(--foreground)]">
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[860px] flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-[860px] items-center justify-between gap-2 px-4 py-2.5 sm:px-8 sm:py-3.5">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] shadow-[var(--card-shadow)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)] shadow-[var(--card-shadow)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] sm:px-3.5"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{copy.backToPortfolio}</span>
+            <ArrowLeft className="h-3.5 w-3.5 flex-shrink-0" />
+            <span className="sm:hidden">{copy.backShort}</span>
+            <span className="hidden sm:inline">{copy.backToPortfolio}</span>
           </button>
 
           <ControlBar
@@ -46,7 +47,7 @@ export function BlogPage({
         </div>
       </header>
 
-      <main className="motion-swap mx-auto max-w-[860px] px-5 py-10 sm:px-8 md:py-14">
+      <main className="motion-swap mx-auto max-w-[860px] px-4 py-7 sm:px-8 sm:py-10 md:py-14">
         <div
           className="mb-3 flex flex-wrap items-center gap-2.5 text-xs text-[var(--muted-foreground)]"
           style={{ fontFamily: "var(--font-mono)" }}
@@ -66,7 +67,7 @@ export function BlogPage({
           )}
         </div>
 
-        <h1 className="text-3xl font-bold tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">
+        <h1 className="text-2xl font-bold tracking-[-0.03em] text-[var(--foreground)] sm:text-3xl md:text-4xl">
           {post.title[lang]}
         </h1>
 

@@ -14,7 +14,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded-[4px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs text-[var(--accent)]"
+          className="break-words rounded-[4px] border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs text-[var(--accent)]"
           style={{ fontFamily: "var(--font-mono)" }}
         >
           {part.slice(1, -1)}

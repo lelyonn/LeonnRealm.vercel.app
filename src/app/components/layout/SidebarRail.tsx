@@ -44,9 +44,9 @@ export function SidebarRail({
   };
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-16">
-      <div>
-        <div className="mb-4 flex justify-end lg:hidden">
+    <header className="md:grid md:grid-cols-12 md:items-start md:gap-8 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-16">
+      <div className="md:col-span-7">
+        <div className="mb-4 flex justify-end md:hidden">
           <ControlBar
             lang={lang}
             onChangeLang={onChangeLang}
@@ -55,7 +55,7 @@ export function SidebarRail({
           />
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3.5 sm:gap-4">
           <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface)] ring-2 ring-[var(--accent-soft)] shadow-[var(--card-shadow)] sm:h-20 sm:w-20">
             <img
               src={profileAvatar}
@@ -65,16 +65,16 @@ export function SidebarRail({
           </div>
 
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-[-0.03em] text-[var(--foreground)] sm:text-3xl xl:text-4xl">
+            <h1 className="text-xl font-bold tracking-[-0.03em] text-[var(--foreground)] sm:text-3xl xl:text-4xl">
               {siteConfig.name}
             </h1>
-            <p className="mt-1 text-sm font-semibold text-[var(--accent)] sm:text-base">
+            <p className="mt-1 text-xs font-semibold text-[var(--accent)] sm:text-base">
               {siteConfig.roleTitle[lang]}
             </p>
           </div>
         </div>
 
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--body-foreground)] sm:text-[15px]">
+        <p className="mt-4 max-w-none text-sm leading-relaxed text-[var(--body-foreground)] sm:text-[15px] lg:max-w-md">
           {siteConfig.sidebarBio[lang]}
         </p>
 
@@ -119,8 +119,17 @@ export function SidebarRail({
         </nav>
       </div>
 
-      <div className="mt-6 space-y-4 lg:mt-0">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="mt-5 space-y-3 md:col-span-5 md:mt-0 md:flex md:flex-col md:items-end lg:mt-0 lg:block">
+        <div className="hidden md:block lg:hidden">
+          <ControlBar
+            lang={lang}
+            onChangeLang={onChangeLang}
+            theme={theme}
+            onToggleTheme={onToggleTheme}
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 md:justify-end lg:justify-start">
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -175,12 +184,12 @@ export function SidebarRail({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium text-[var(--body-foreground)]">
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-[var(--body-foreground)] md:justify-end lg:justify-start">
           <a
             href={siteConfig.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-1.5 py-1 transition-colors hover:text-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 px-1 transition-colors hover:text-[var(--accent)]"
           >
             <Github className="h-4 w-4" />
             <span>GitHub</span>
@@ -189,14 +198,14 @@ export function SidebarRail({
             href={siteConfig.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-1.5 py-1 transition-colors hover:text-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 px-1 transition-colors hover:text-[var(--accent)]"
           >
             <Linkedin className="h-4 w-4" />
             <span>LinkedIn</span>
           </a>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex min-h-[36px] items-center gap-1.5 py-1 transition-colors hover:text-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 px-1 transition-colors hover:text-[var(--accent)]"
           >
             <Mail className="h-4 w-4" />
             <span>Email</span>
