@@ -64,7 +64,7 @@ export const siteConfig = {
   linkedinHandle: "leonard-jonathan-s",
   // Letakkan PDF CV ramah-ATS di public/CV_Leonard_Jonathan_Saputra.pdf lalu ubah resumeAvailable ke true
   resumeHref: "/CV_Leonard_Jonathan_Saputra.pdf",
-  resumeAvailable: false,
+  resumeAvailable: true,
 };
 
 export const uiCopy: Record<
