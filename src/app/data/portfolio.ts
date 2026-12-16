@@ -1006,11 +1006,11 @@ export const projects: ProjectCaseStudy[] = [
     },
     outcomes: {
       id: [
-        "Dirilis dan dioperasikan langsung untuk Smart IT Festival 2026 (Himasif UNS), memproses ~500 peserta terdaftar yang tersinkronisasi ke spreadsheet check-in panitia.",
+        "Dirilis dan dioperasikan langsung untuk Smart IT Festival 2026 (Emailkomp UNS), memproses ~500 peserta terdaftar yang tersinkronisasi ke spreadsheet check-in panitia.",
         "Menghilangkan pembuatan tiket manual dan input ulang data peserta di seluruh sesi seminar multi-hari.",
       ],
       en: [
-        "Deployed and operated live for Smart IT Festival 2026 (Himasif UNS), processing ~500 registered participants synced to the committee check-in spreadsheet.",
+        "Deployed and operated live for Smart IT Festival 2026 (Emailkomp UNS), processing ~500 registered participants synced to the committee check-in spreadsheet.",
         "Eliminated manual ticket generation and participant data entry across multi-day seminar sessions.",
       ],
     },
@@ -1262,12 +1262,12 @@ export const leadershipSummary = {
   } satisfies LocalizedText,
   points: {
     id: [
-      "Merancang backend registrasi dan e-ticketing otomatis untuk Smart IT Festival 2026 (Himasif UNS) yang memproses ~500 peserta terdaftar.",
+      "Merancang backend registrasi dan e-ticketing otomatis untuk Smart IT Festival 2026 (Emailkomp UNS) yang memproses ~500 peserta terdaftar.",
       "Bertugas sebagai MC dan presenter di program himpunan mahasiswa, acara jurusan, dan lokakarya teknis untuk menjelaskan topik teknis secara jelas ke audiens beragam.",
       "Aktif berkolaborasi dalam pengembangan perangkat lunak berbasis tim maupun pertunjukan musik live yang menuntut persiapan, ketepatan waktu, dan eksekusi tenang.",
     ],
     en: [
-      "Engineered the registration and automated e-ticketing backend for Smart IT Festival 2026 (Himasif UNS), processing ~500 registered participants.",
+      "Engineered the registration and automated e-ticketing backend for Smart IT Festival 2026 (Emailkomp UNS), processing ~500 registered participants.",
       "Served as MC and presenter across student association programs, department events, and technical workshops, translating technical topics clearly for mixed audiences.",
       "Active collaborator in team-based software builds and live music performance settings that demand preparation, timing, and calm execution.",
     ],
