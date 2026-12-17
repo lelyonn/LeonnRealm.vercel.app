@@ -21,16 +21,55 @@
     content="Production full-stack web case studies, Hybrid Mini SOC architecture, deception honeypot tooling, and penetration testing reports by Leonard Jonathan Saputra." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.leonnrealm.my.id/" />
-  <meta property="og:image" content="https://www.leonnrealm.my.id/favicon.png" />
+  <meta property="og:image" content="https://www.leonnrealm.my.id/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Leonard Jonathan Saputra Portfolio" />
   <meta property="og:locale" content="id_ID" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Leonard Jonathan Saputra | Full-Stack Web &amp; Cybersecurity Portfolio" />
   <meta name="twitter:description"
     content="Full-Stack Web Developer &amp; Security-Focused Engineer: Laravel, React, Next.js, PostgreSQL, Hybrid Mini SOC, and Web AppSec." />
-  <meta name="twitter:image" content="https://www.leonnrealm.my.id/favicon.png" />
+  <meta name="twitter:image" content="https://www.leonnrealm.my.id/og-cover.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.leonnrealm.my.id/#person",
+          "name": "Leonard Jonathan Saputra",
+          "url": "https://www.leonnrealm.my.id/",
+          "jobTitle": "Full-Stack Web Developer & Security-Focused Engineer",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universitas Sebelas Maret (UNS)"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Surakarta",
+            "addressCountry": "ID"
+          },
+          "sameAs": [
+            "https://github.com/lelyonn",
+            "https://www.linkedin.com/in/leonard-jonathan-s-a7a113324/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.leonnrealm.my.id/#website",
+          "url": "https://www.leonnrealm.my.id/",
+          "name": "Leonard Jonathan Saputra | Portfolio",
+          "inLanguage": ["id", "en"],
+          "author": { "@id": "https://www.leonnrealm.my.id/#person" }
+        }
+      ]
+    }
+  </script>
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/favicon.png" />
@@ -59,18 +98,19 @@
 
       <h2 style="color: #0F172A; border-bottom: 1px solid #CBD5E1; padding-bottom: 0.5rem; margin-top: 2rem;">Studi Kasus Pilihan</h2>
       <ul>
+        <li><strong>INVENIO — Broadcast TV Equipment Inventory &amp; Circulation System:</strong> 3-tier cloud app (Vue 3, Laravel 13, PostgreSQL 17) with lockForUpdate() concurrency guard, Sanctum RBAC, 29/29 Jira delivery, and 85/85 Postman production assertions.</li>
+        <li><strong>EtiketCepat — Offline-First Thermal Pharmacy Label PWA:</strong> Browser-native ESC/POS 384px Web Bluetooth &amp; Serial printing, IndexedDB + Workbox, PBKDF2 Cloudflare D1 sync, and OWASP hardening.</li>
         <li><strong>Academic Task Management System:</strong> Full-stack Laravel, Inertia.js, React, and PostgreSQL productivity app with an interactive Guest Demo.</li>
         <li><strong>Homelab Mini SOC (Hybrid Architecture):</strong> Proxmox VE + Public VPS (&lt; 950 MiB RAM/node) running Tailscale Zero-Trust ACLs, Grafana Loki, Promtail, Rsyslog RFC 5424, and CrowdSec IPS on INPUT &amp; DOCKER-USER.</li>
-        <li><strong>SIF 2026 E-Ticketing Platform:</strong> Next.js &amp; TypeScript registration backend with Zod validation, unique ticket codes, Google Sheets sync, and transactional emails.</li>
+        <li><strong>SIF 2026 E-Ticketing Platform:</strong> Next.js &amp; TypeScript registration backend (~500 participants) with Zod validation, unique ticket codes, Google Sheets sync, and transactional emails.</li>
         <li><strong>Deception Honeypot Intelligence Platform:</strong> Node.js decoy admin portal capturing attacker fingerprints and incident telemetry (MITRE T1110).</li>
-        <li><strong>PT Vulnapp Grey-Box Penetration Test:</strong> 10 documented findings across OWASP Top 10 with CVSS scoring and remediation guidance.</li>
       </ul>
 
-      <h2 style="color: #ffffff; border-bottom: 1px solid #1e293b; padding-bottom: 0.5rem; margin-top: 2rem;">Verified Technical Credentials</h2>
-      <p>AWS Academy Cloud Foundations, Cisco CCNA: Introduction to Networks, Red Hat System Administration, Oracle Database Design, Operating Systems Fundamentals, Cisco IT Essentials.</p>
+      <h2 style="color: #0F172A; border-bottom: 1px solid #CBD5E1; padding-bottom: 0.5rem; margin-top: 2rem;">Sertifikat &amp; Kredensial</h2>
+      <p>AWS Academy Cloud Foundations, Cisco CCNA: Introduction to Networks, Cisco Industrial IoT and Control Systems in Energy, Red Hat System Administration, Oracle Database Design, Operating Systems Fundamentals, Cisco IT Essentials.</p>
 
-      <h2 style="color: #ffffff; border-bottom: 1px solid #1e293b; padding-bottom: 0.5rem; margin-top: 2rem;">Contact &amp; Profiles</h2>
-      <p>Email: <a href="mailto:leonardjhth091@gmail.com" style="color: #7692ff;">leonardjhth091@gmail.com</a> | GitHub: <a href="https://github.com/lelyonn" style="color: #7692ff;">github.com/lelyonn</a> | LinkedIn: <a href="https://www.linkedin.com/in/leonard-jonathan-s-a7a113324/" style="color: #7692ff;">Leonard Jonathan Saputra</a></p>
+      <h2 style="color: #0F172A; border-bottom: 1px solid #CBD5E1; padding-bottom: 0.5rem; margin-top: 2rem;">Kontak &amp; Profil</h2>
+      <p>Email: <a href="mailto:leonardjhth091@gmail.com" style="color: #1D4ED8;">leonardjhth091@gmail.com</a> | GitHub: <a href="https://github.com/lelyonn" style="color: #1D4ED8;">github.com/lelyonn</a> | LinkedIn: <a href="https://www.linkedin.com/in/leonard-jonathan-s-a7a113324/" style="color: #1D4ED8;">Leonard Jonathan Saputra</a></p>
     </div>
   </noscript>
   <div id="root"></div>

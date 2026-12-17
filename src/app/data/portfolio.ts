@@ -44,8 +44,8 @@ export const siteConfig = {
     en: "Surakarta, Indonesia (UTC+7)",
   } satisfies LocalizedText,
   sidebarBio: {
-    id: "Saya Leonard Jonathan Saputra, mahasiswa D3 Teknik Informatika UNS yang berfokus pada Full-Stack Engineering dan Cloud Security. Sehari-hari saya membangun aplikasi web menggunakan ekosistem Laravel (Inertia.js + React) maupun Next.js/Node.js dengan PostgreSQL, sekaligus mengoperasikan infrastruktur keamanan praktis mulai dari Hybrid Mini SOC hingga grey-box web penetration testing dengan fokus pada remediasi kode.",
-    en: "I am Leonard Jonathan Saputra, an Informatics Engineering student at Universitas Sebelas Maret (UNS) focused on Full-Stack Engineering and Cloud Security. I build web applications across both the Laravel (Inertia.js + React) and Next.js/Node.js ecosystems with PostgreSQL while running hands-on security operations, from a Hybrid Mini SOC to grey-box web penetration testing with code-level remediation.",
+    id: "Membangun aplikasi web full-stack siap produksi dan infrastruktur keamanan praktis dari Surakarta, Indonesia.",
+    en: "Building production-ready full-stack web applications and practical security infrastructure from Surakarta, Indonesia.",
   } satisfies LocalizedText,
   aboutParagraphs: {
     id: [
@@ -115,7 +115,12 @@ export const uiCopy: Record<
     openLiveApp: string;
     apiProduction: string;
     viewSourceGithub: string;
+    privateRepoNote: string;
     readPdfReport: string;
+    educationHeading: string;
+    closeGallery: string;
+    prevImage: string;
+    nextImage: string;
     demoAccessLabel: string;
     docStatusLabel: string;
     caseStudySections: {
@@ -192,7 +197,12 @@ export const uiCopy: Record<
     openLiveApp: "Buka Aplikasi Live",
     apiProduction: "API Produksi",
     viewSourceGithub: "Lihat Kode di GitHub",
+    privateRepoNote: "Repositori privat (tersedia saat wawancara)",
     readPdfReport: "Baca Laporan PDF",
+    educationHeading: "Pendidikan",
+    closeGallery: "Tutup galeri",
+    prevImage: "Gambar sebelumnya",
+    nextImage: "Gambar berikutnya",
     demoAccessLabel: "Akses Demo:",
     docStatusLabel: "Status Dokumentasi:",
     caseStudySections: {
@@ -201,11 +211,11 @@ export const uiCopy: Record<
       security: "03 · Keamanan & Hardening",
       tradeoffs: "04 · Pertimbangan Rekayasa",
       outcomes: "05 · Hasil Terverifikasi",
-      stackLayers: "06 · Arsitektur Cloud 3-Tier",
-      verificationMetrics: "07 · Metrik Verifikasi & Pengujian Terukur",
-      gallery: "08 · Tangkapan Layar Antarmuka Produksi",
-      benchmarks: "06 · Benchmark Resource Terverifikasi (< 4 GB RAM/Node)",
-      modules: "07 · Rancangan Praktikum Akademik (5 Modul)",
+      stackLayers: "Arsitektur Cloud 3-Tier",
+      verificationMetrics: "Metrik Verifikasi & Pengujian Terukur",
+      gallery: "Tangkapan Layar Antarmuka Produksi",
+      benchmarks: "Benchmark Resource Terverifikasi (< 4 GB RAM/Node)",
+      modules: "Rancangan Praktikum Akademik (5 Modul)",
     },
     stackTableHeaders: {
       layer: "Lapisan",
@@ -268,7 +278,12 @@ export const uiCopy: Record<
     openLiveApp: "Open Live Application",
     apiProduction: "Production API",
     viewSourceGithub: "View Source on GitHub",
+    privateRepoNote: "Private repository (available on request)",
     readPdfReport: "Read PDF Report",
+    educationHeading: "Education",
+    closeGallery: "Close gallery",
+    prevImage: "Previous image",
+    nextImage: "Next image",
     demoAccessLabel: "Demo Access:",
     docStatusLabel: "Documentation Status:",
     caseStudySections: {
@@ -277,11 +292,11 @@ export const uiCopy: Record<
       security: "03 · Security & Hardening",
       tradeoffs: "04 · Engineering Trade-offs",
       outcomes: "05 · Verified Outcomes",
-      stackLayers: "06 · 3-Tier Cloud Architecture",
-      verificationMetrics: "07 · Verified Testing & Delivery Metrics",
-      gallery: "08 · Production Interface Gallery",
-      benchmarks: "06 · Verified Resource Benchmarks (< 4 GB RAM/Node)",
-      modules: "07 · Academic Practicum Blueprint (5 Modules)",
+      stackLayers: "3-Tier Cloud Architecture",
+      verificationMetrics: "Verified Testing & Delivery Metrics",
+      gallery: "Production Interface Gallery",
+      benchmarks: "Verified Resource Benchmarks (< 4 GB RAM/Node)",
+      modules: "Academic Practicum Blueprint (5 Modules)",
     },
     stackTableHeaders: {
       layer: "Layer",
@@ -307,10 +322,10 @@ export const proofMetrics: {
 }[] = [
   {
     label: { id: "Pengembangan Full-Stack", en: "Full-Stack Delivery" },
-    value: { id: "Aplikasi Web Produksi", en: "Production Web Apps" },
+    value: { id: "7 Proyek Terverifikasi", en: "7 Verified Projects" },
     detail: {
-      id: "Laravel, Inertia.js, React, Next.js & PostgreSQL yang dirilis ke environment live",
-      en: "Laravel, Inertia.js, React, Next.js & PostgreSQL shipped to live environments",
+      id: "INVENIO (85/85 Postman) · SIF 2026 (~500 peserta) · EtiketCepat (34 tests)",
+      en: "INVENIO (85/85 Postman) · SIF 2026 (~500 registrants) · EtiketCepat (34 tests)",
     },
   },
   {
@@ -1255,21 +1270,36 @@ export const credentials: Credential[] = [
   },
 ];
 
+export const education = {
+  institution: {
+    id: "Universitas Sebelas Maret (UNS) · Surakarta, Indonesia",
+    en: "Sebelas Maret University (UNS) · Surakarta, Indonesia",
+  } satisfies LocalizedText,
+  degree: {
+    id: "D3 Teknik Informatika · IPK 3.88 / 4.00",
+    en: "Diploma III (Associate Degree) Informatics Engineering · GPA 3.88 / 4.00",
+  } satisfies LocalizedText,
+  period: {
+    id: "Agu 2025 – Jul 2028 (Estimasi)",
+    en: "Aug 2025 – Jul 2028 (Expected)",
+  } satisfies LocalizedText,
+};
+
 export const leadershipSummary = {
   title: {
-    id: "Komunikasi, Organisasi & Eksekusi Teknis",
-    en: "Communication, Organization & Technical Delivery",
+    id: "Pengalaman Organisasi & Kepemimpinan",
+    en: "Leadership & Organizational Experience",
   } satisfies LocalizedText,
   points: {
     id: [
-      "Merancang backend registrasi dan e-ticketing otomatis untuk Smart IT Festival 2026 (Emailkomp UNS) yang memproses ~500 peserta terdaftar.",
-      "Bertugas sebagai MC dan presenter di program himpunan mahasiswa, acara jurusan, dan lokakarya teknis untuk menjelaskan topik teknis secara jelas ke audiens beragam.",
-      "Aktif berkolaborasi dalam pengembangan perangkat lunak berbasis tim maupun pertunjukan musik live yang menuntut persiapan, ketepatan waktu, dan eksekusi tenang.",
+      "Staff PSDM Emailkomp UNS (Jan – Des 2026): mengoordinasikan 3 program inti pengembangan mahasiswa (Audiensi Mahasiswa D3 TI / AMD, Prodi's Time, dan Magang Emailkomp / J2ME).",
+      "Ketua Panitia Audiensi Mahasiswa D3 Teknik Informatika, Emailkomp UNS (Mei – Jun 2026): memimpin 21 panitia menyurvei 118 mahasiswa aktif dan memfasilitasi forum dialog formal bersama 52 mahasiswa, 11 dosen, dan 2 pimpinan Sekolah Vokasi UNS.",
+      "Smart IT Festival (SIF) 2026, Emailkomp UNS (Jun – Sep 2026): membangun backend registrasi & portal absensi terverifikasi GPS serta mengelola check-in langsung untuk ~500 peserta pada seminar nasional 2 hari bersama NVIDIA, ELS.ID, dan WordPress.com.",
     ],
     en: [
-      "Engineered the registration and automated e-ticketing backend for Smart IT Festival 2026 (Emailkomp UNS), processing ~500 registered participants.",
-      "Served as MC and presenter across student association programs, department events, and technical workshops, translating technical topics clearly for mixed audiences.",
-      "Active collaborator in team-based software builds and live music performance settings that demand preparation, timing, and calm execution.",
+      "Human Resource Development (PSDM) Staff, Emailkomp UNS (Jan – Dec 2026): coordinated 3 core student development programs including Audiensi Mahasiswa D3 Teknik Informatika (AMD), Prodi's Time campus orientation, and Magang Emailkomp (J2ME).",
+      "Head of Committee, Audiensi Mahasiswa D3 Teknik Informatika, Emailkomp UNS (May – Jun 2026): led a 21-member committee surveying 118 active students and facilitated formal academic dialogue attended by 52 students, 11 lecturers, and 2 Sekolah Vokasi UNS officials.",
+      "Smart IT Festival (SIF) 2026, Emailkomp UNS (Jun – Sep 2026): engineered the registration backend & GPS-verified attendance portal and streamlined live check-in for ~500 attendees across a 2-day national seminar featuring NVIDIA, ELS.ID, and WordPress.com.",
     ],
   } satisfies LocalizedList,
 };

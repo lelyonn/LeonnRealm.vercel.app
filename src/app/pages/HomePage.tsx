@@ -4,6 +4,7 @@ import {
   blogPosts,
   coreCapabilities,
   credentials,
+  education,
   githubRepos,
   leadershipSummary,
   projectCategories,
@@ -175,6 +176,29 @@ export function HomePage({
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-6 rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2
+                    className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {copy.educationHeading}
+                  </h2>
+                  <span
+                    className="text-[11px] font-medium text-[var(--muted-foreground)]"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {education.period[lang]}
+                  </span>
+                </div>
+                <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                  {education.institution[lang]}
+                </div>
+                <div className="mt-0.5 text-xs font-medium text-[var(--body-foreground)] sm:text-sm">
+                  {education.degree[lang]}
+                </div>
               </div>
 
               <div className="mt-6">

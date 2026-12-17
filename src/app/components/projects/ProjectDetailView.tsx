@@ -1,4 +1,5 @@
-import { ArrowLeft, ExternalLink, FileText, Github, ShieldAlert } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, FileText, Github, Lock, ShieldAlert, X } from "lucide-react";
 import { projectCategoryLabels, uiCopy } from "../../data/portfolio";
 import type { Theme } from "../../hooks/useTheme";
 import type { Language, ProjectCaseStudy } from "../../types";
@@ -31,6 +32,59 @@ export function ProjectDetailView({
   const outcomes = project.outcomes[lang];
   const demoNote = project.demoNote?.[lang];
   const reportNote = project.reportNote?.[lang];
+  const [activeShotIndex, setActiveShotIndex] = useState<number | null>(null);
+
+  const galleryItems = project.gallery ?? [];
+  const activeShot = activeShotIndex !== null ? galleryItems[activeShotIndex] ?? null : null;
+
+  useEffect(() => {
+    setActiveShotIndex(null);
+  }, [project.slug]);
+
+  useEffect(() => {
+    if (activeShotIndex === null || galleryItems.length === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveShotIndex(null);
+      } else if (e.key === "ArrowLeft") {
+        setActiveShotIndex((prev) =>
+          prev === null ? null : (prev - 1 + galleryItems.length) % galleryItems.length
+        );
+      } else if (e.key === "ArrowRight") {
+        setActiveShotIndex((prev) =>
+          prev === null ? null : (prev + 1) % galleryItems.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeShotIndex, galleryItems.length]);
+
+  let nextSectionNumber = 6;
+  const formatSectionTitle = (title: string) => {
+    const num = String(nextSectionNumber).padStart(2, "0");
+    nextSectionNumber += 1;
+    return `${num} · ${title}`;
+  };
+
+  const stackLayersTitle =
+    project.stackLayers && project.stackLayers.length > 0
+      ? formatSectionTitle(copy.caseStudySections.stackLayers)
+      : null;
+  const verificationMetricsTitle =
+    project.verificationMetrics && project.verificationMetrics.length > 0
+      ? formatSectionTitle(copy.caseStudySections.verificationMetrics)
+      : null;
+  const galleryTitle =
+    galleryItems.length > 0 ? formatSectionTitle(copy.caseStudySections.gallery) : null;
+  const benchmarksTitle =
+    project.benchmarks && project.benchmarks.length > 0
+      ? formatSectionTitle(copy.caseStudySections.benchmarks)
+      : null;
+  const modulesTitle =
+    project.modules && project.modules.length > 0
+      ? formatSectionTitle(copy.caseStudySections.modules)
+      : null;
 
   return (
     <div className="min-h-screen text-[var(--foreground)]">
@@ -112,7 +166,7 @@ export function ProjectDetailView({
               <span>{copy.apiProduction}</span>
             </a>
           )}
-          {project.github && (
+          {project.github ? (
             <a
               href={project.github}
               target="_blank"
@@ -122,6 +176,11 @@ export function ProjectDetailView({
               <Github className="h-4 w-4" />
               <span>{copy.viewSourceGithub}</span>
             </a>
+          ) : (
+            <span className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--muted-foreground)]">
+              <Lock className="h-3.5 w-3.5" />
+              <span>{copy.privateRepoNote}</span>
+            </span>
           )}
           {project.reportHref && (
             <a
@@ -251,13 +310,13 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        {project.stackLayers && project.stackLayers.length > 0 && (
+        {stackLayersTitle && project.stackLayers && (
           <div className="mt-8 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] md:p-6">
             <h2
               className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {copy.caseStudySections.stackLayers}
+              {stackLayersTitle}
             </h2>
             <div className="overflow-x-auto rounded-[6px] border border-[var(--border)]">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
@@ -287,13 +346,13 @@ export function ProjectDetailView({
           </div>
         )}
 
-        {project.verificationMetrics && project.verificationMetrics.length > 0 && (
+        {verificationMetricsTitle && project.verificationMetrics && (
           <div className="mt-6 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] md:p-6">
             <h2
               className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {copy.caseStudySections.verificationMetrics}
+              {verificationMetricsTitle}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {project.verificationMetrics.map((item) => (
@@ -316,27 +375,34 @@ export function ProjectDetailView({
           </div>
         )}
 
-        {project.gallery && project.gallery.length > 0 && (
+        {galleryTitle && galleryItems.length > 0 && (
           <div className="mt-6 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] md:p-6">
             <h2
               className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {copy.caseStudySections.gallery}
+              {galleryTitle}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              {project.gallery.map((shot) => (
+              {galleryItems.map((shot, idx) => (
                 <figure
                   key={shot.caption.en}
-                  className="overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)]"
+                  className="group overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] transition-colors hover:border-[var(--border-strong)]"
                 >
-                  <img
-                    src={shot.src}
-                    alt={shot.caption[lang]}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setActiveShotIndex(idx)}
+                    aria-label={shot.caption[lang]}
+                    className="block w-full overflow-hidden text-left"
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.caption[lang]}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                    />
+                  </button>
                   <figcaption className="border-t border-[var(--border)] px-3 py-2 text-xs leading-relaxed text-[var(--body-foreground)]">
                     {shot.caption[lang]}
                   </figcaption>
@@ -346,13 +412,13 @@ export function ProjectDetailView({
           </div>
         )}
 
-        {project.benchmarks && project.benchmarks.length > 0 && (
+        {benchmarksTitle && project.benchmarks && (
           <div className="mt-8 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] md:p-6">
             <h2
               className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {copy.caseStudySections.benchmarks}
+              {benchmarksTitle}
             </h2>
             <div className="overflow-x-auto rounded-[6px] border border-[var(--border)]">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
@@ -390,13 +456,13 @@ export function ProjectDetailView({
           </div>
         )}
 
-        {project.modules && project.modules.length > 0 && (
+        {modulesTitle && project.modules && (
           <div className="mt-6 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] md:p-6">
             <h2
               className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {copy.caseStudySections.modules}
+              {modulesTitle}
             </h2>
             <div className="divide-y divide-[var(--border)] rounded-[6px] border border-[var(--border)] bg-[var(--surface-subtle)]">
               {project.modules.map((mod) => (
@@ -423,6 +489,80 @@ export function ProjectDetailView({
 
         <SharedFooter lang={lang} />
       </main>
+
+      {activeShot && activeShotIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeShot.caption[lang]}
+          onClick={() => setActiveShotIndex(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="motion-swap w-full max-w-4xl overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <div
+                  className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  {activeShotIndex + 1} / {galleryItems.length} · {title}
+                </div>
+                <p className="truncate text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                  {activeShot.caption[lang]}
+                </p>
+              </div>
+
+              <div className="flex flex-shrink-0 items-center gap-1.5">
+                {galleryItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveShotIndex(
+                          (activeShotIndex - 1 + galleryItems.length) % galleryItems.length
+                        )
+                      }
+                      aria-label={copy.prevImage}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--background)] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveShotIndex((activeShotIndex + 1) % galleryItems.length)
+                      }
+                      aria-label={copy.nextImage}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--background)] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveShotIndex(null)}
+                  aria-label={copy.closeGallery}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--background)] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-[#0F172A] p-2 sm:p-4">
+              <img
+                src={activeShot.src}
+                alt={activeShot.caption[lang]}
+                className="max-h-[76vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
