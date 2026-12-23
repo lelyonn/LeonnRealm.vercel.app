@@ -2,79 +2,85 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.leonnrealm.my.id/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.leonnrealm.my.id/projects/vibelatch</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.leonnrealm.my.id/projects/invenio-broadcast-inventory-system</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects/etiket-cepat</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects/academic-task-management-system</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects/homelab-mini-soc-hybrid</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects/sif-2026-e-ticketing-platform</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/projects/deception-honeypot-intelligence-platform</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/certificates</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/blog</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/blog/hybrid-mini-soc-architecture</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.leonnrealm.my.id/blog/cyber-academy-penetration-testing-challenge</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>

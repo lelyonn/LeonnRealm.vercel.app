@@ -5,6 +5,7 @@ import honeypotPreview from "@/imports/GambarHoneyPot.webp";
 import churchWebsitePreview from "@/imports/ChurchWebsite.webp";
 import taskManagerPreview from "@/imports/ManajemenTugasKuliah.webp";
 import etiketCepatPreview from "@/imports/EtiketCepat.webp";
+import vibeLatchPreview from "@/imports/VibeLatch.webp";
 import invenioPortalImg from "@/imports/invenio/01_Portal_Publik_Katalog.webp";
 import invenioDashboardImg from "@/imports/invenio/02a_Admin_Kantor_Dashboard.webp";
 import invenioApprovalImg from "@/imports/invenio/02b_Admin_Kantor_Approval.webp";
@@ -322,10 +323,10 @@ export const proofMetrics: {
 }[] = [
   {
     label: { id: "Pengembangan Full-Stack", en: "Full-Stack Delivery" },
-    value: { id: "7 Proyek Terverifikasi", en: "7 Verified Projects" },
+    value: { id: "8 Proyek Terverifikasi", en: "8 Verified Projects" },
     detail: {
-      id: "INVENIO (85/85 Postman) · SIF 2026 (~500 peserta) · EtiketCepat (34 tests)",
-      en: "INVENIO (85/85 Postman) · SIF 2026 (~500 registrants) · EtiketCepat (34 tests)",
+      id: "VibeLatch (84 tests) · INVENIO (85/85 Postman) · SIF 2026 (~500 peserta) · EtiketCepat (34 tests)",
+      en: "VibeLatch (84 tests) · INVENIO (85/85 Postman) · SIF 2026 (~500 registrants) · EtiketCepat (34 tests)",
     },
   },
   {
@@ -431,8 +432,137 @@ export const credentialCategoryLabels: Record<CredentialCategory, LocalizedText>
 
 export const projects: ProjectCaseStudy[] = [
   {
-    slug: "invenio-broadcast-inventory-system",
+    slug: "vibelatch",
     n: "01",
+    title: {
+      id: "VibeLatch — Pre-Launch Security Checker & MCP Server",
+      en: "VibeLatch — Pre-Launch Security Checker & MCP Server",
+    },
+    category: "Cyber Security",
+    featured: true,
+    role: {
+      id: "Solo Developer & Security Engineer",
+      en: "Solo Developer & Security Engineer",
+    },
+    year: "2026",
+    blurb: {
+      id: "Security checker pre-launch berbasis URL produksi, auditor eksposur terverifikasi pemilik, monitor regresi keamanan, dan stateless MCP server untuk mendeteksi kebocoran secret frontend, header lemah, serta aturan Supabase/Firebase terbuka sebelum rilis.",
+      en: "A live-URL pre-launch security checker, owner-verified exposure auditor, continuous regression monitor, and stateless MCP server that catches leaked frontend secrets, weak headers, and open Supabase/Firebase rules before launch.",
+    },
+    problem: {
+      id: "Static code scanner hanya memeriksa repositori lokal sehingga melewatkan kebocoran variabel build-time (NEXT_PUBLIC_, VITE_) yang dimasukkan di dashboard hosting, header respons edge, flag cookie live, miskonfigurasi CORS, serta database BaaS terbuka (Supabase RLS / Firebase RTDB).",
+      en: "Static code scanners inspect local repositories, missing build-time environment leaks (NEXT_PUBLIC_, VITE_ keys entered in hosting dashboards), edge response headers, live cookie flags, CORS misconfigurations, and exposed BaaS databases (Supabase RLS / Firebase RTDB).",
+    },
+    architecture: {
+      id: [
+        "Alur 2-layer etis: Layer 1 (gratis, tanpa login) melakukan inspeksi pasif read-only atas TLS/HTTPS, HTTP security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy), flag cookie (mengecualikan CSRF double-submit dari false positive HttpOnly), refleksi CORS pasif, DNS SPF/DMARC, dan bundle JS same-origin untuk 16+ pola secret (Stripe, OpenAI, Anthropic, Resend, Groq, Perplexity, SendGrid, Polar, AWS, GitHub, Slack, URI DB berkredensial, PEM private key, Supabase service_role JWT).",
+        "Layer 2 (berbayar: $5 Launch Pass / $9/bln Monitor) dikunci ketat di balik verifikasi kepemilikan domain (DNS TXT, meta tag HTML, atau /.well-known/vibelatch-verify.txt) untuk audit read-only /.env, /.git/HEAD, source map (.js.map), OpenAPI/Swagger, GraphQL introspection, endpoint debug (/phpinfo.php, /_ignition/health-check), backup SQL (/backup.sql), eksposur baris Supabase RLS (?select=*&limit=1, isi baris langsung dibuang), bucket publik Supabase Storage, Firebase RTDB shallow read, Next.js _buildManifest.js, dan subdomain pasif crt.sh.",
+        "Monitoring & integrasi editor: cek uptime tiap 10 menit, scan regresi harian dengan Scan Diff + alert Email/Discord/Slack, Trust Certificate publik (/trust/{badgeSlug}) & SVG badge (fail-closed 404 jika belum terverifikasi/berbayar), serta stateless MCP Server (POST /api/mcp, JSON-RPC 2.0) dengan token Bearer vl_... (192-bit CSPRNG, hash SHA-256) yang menyediakan scan_url, list_projects, dan get_project_findings untuk Cursor, Claude Code, dan Windsurf.",
+        "Infrastruktur produksi: Laravel 13 (PHP 8.3+, Eloquent, Blade SSR), Tailwind CSS v4 + Vite 8 + Vanilla JS, PostgreSQL (Heroku Essential-0) di Heroku Basic Dyno, Cloudflare (Full Strict SSL, Email Routing, Redirect Rules), Resend SMTP (Tokyo), dan Polar.sh MoR (USD).",
+      ],
+      en: [
+        "Ethical 2-layer scan model: Layer 1 (free, no login) runs strictly read-only inspection of TLS/HTTPS enforcement & cert expiry, HTTP security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy), cookie flags (excluding double-submit CSRF cookies from HttpOnly false positives), passive CORS origin reflection, DNS SPF/DMARC hygiene, and same-origin JS bundles for 16+ secret patterns (Stripe, OpenAI, Anthropic, Resend, Groq, Perplexity, SendGrid, Polar, AWS, GitHub, Slack, credentialed DB URIs, PEM private keys, Supabase service_role JWTs).",
+        "Layer 2 (paid: $5 Launch Pass / $9/mo Monitor) is gated behind cryptographic domain ownership verification (DNS TXT, HTML meta tag, or /.well-known/vibelatch-verify.txt) for read-only checks on /.env variants, /.git/HEAD, .js.map source maps, OpenAPI/Swagger, GraphQL introspection, debug endpoints (/phpinfo.php, /_ignition/health-check), /backup.sql, Supabase RLS live row exposure (?select=*&limit=1, row contents immediately discarded), public Supabase Storage buckets, Firebase RTDB shallow reads, Next.js _buildManifest.js routes, and passive crt.sh subdomain discovery.",
+        "Monitoring & MCP integration: 10-minute uptime checks, daily regression scans with Scan Diff + Email/Discord/Slack alerts, public Trust Certificate (/trust/{badgeSlug}) & live SVG Trust Badge (fail-closed 404 for unverified/unpaid domains), plus stateless MCP Server (POST /api/mcp, JSON-RPC 2.0) using vl_... Bearer tokens (192-bit CSPRNG, stored as SHA-256 hashes) exposing scan_url, list_projects, and get_project_findings inside Cursor, Claude Code, and Windsurf.",
+        "Production stack: Laravel 13 (PHP 8.3+, Eloquent, Blade SSR), Tailwind CSS v4 + Vite 8 + Vanilla JS, PostgreSQL (Heroku Essential-0) on Heroku Basic Dyno, Cloudflare (Full Strict SSL, Email Routing, Redirect Rules), Resend SMTP (Tokyo), and Polar.sh MoR (USD).",
+      ],
+    },
+    securityHighlights: {
+      id: [
+        "Anti-SSRF Engine: cURL dengan DNS pinning (CURLOPT_RESOLVE), validasi hostname RFC 1123 (memblokir bypass IPv4 oktal/heksadesimal/singkat seperti 0177.0.0.1 dan 127.1), pemeriksaan IPv4/IPv6 Global Unicast (memblokir NAT64, 6to4, Teredo, link-local, metadata 169.254.169.254), CURLOPT_FOLLOWLOCATION => false dengan validasi redirect manual, pembersihan header sensitif lintas origin, serta batas body 2 MB.",
+        "Kontrol Akses & Privasi (CWE-639): route model binding via badge_slug acak, laporan Layer 2 privat fail-closed (403 bagi non-pemilik, cascade delete dalam DB::transaction()), proteksi kuota/TOCTOU dengan lockForUpdate(), redaksi secret langsung di memori sebelum disimpan, serta opt-out anti-sabotase mencakup subdomain.",
+        "CSP Ketat & Anti-XSS: nonce CSP kriptografis per request (script-src 'self' 'nonce-...'), nol inline event handler, badge SVG ter-sandbox (Content-Security-Policy: default-src 'none'; sandbox), escaping JSON_HEX_* untuk JSON-LD, dan rendering DOM textContent yang aman.",
+        "Keamanan Billing Polar.sh & Autentikasi: Checkout Sessions API sisi server, pemetaan product_id otoritatif, verifikasi webhook HMAC-SHA256 (hash_equals, window 300s), batas payload 512 KB (413), anti-replay idempoten webhook-id, rate limit ganda (email|IP & per akun), guard DoS bcrypt (max:128), serta verifikasi ubah email 2 langkah (hash SHA-256, GET preview + POST confirm).",
+      ],
+      en: [
+        "Anti-SSRF Engine: DNS-pinned cURL (CURLOPT_RESOLVE), strict RFC 1123 hostname validation (blocking octal/hex/short IPv4 bypasses like 0177.0.0.1 and 127.1), strict IPv4/IPv6 Global Unicast checks (blocking NAT64, 6to4, Teredo, link-local, and metadata 169.254.169.254), CURLOPT_FOLLOWLOCATION => false with manual hop validation, cross-origin sensitive header stripping, and 2 MB body cap.",
+        "Broken Access Control & Privacy (CWE-639): random badge_slug route model binding, fail-closed private Layer 2 reports (403 for non-owners, cascading deletion inside DB::transaction()), lockForUpdate() quota/TOCTOU guards, in-memory secret redaction before persistence, and anti-sabotage opt-out covering subdomains.",
+        "Strict CSP & XSS Prevention: per-request cryptographic CSP nonce (script-src 'self' 'nonce-...'), zero inline event handlers, sandboxed SVG badges (Content-Security-Policy: default-src 'none'; sandbox), JSON_HEX_* escaping for JSON-LD, and safe textContent DOM rendering on client tools.",
+        "Billing & Auth Hardening: server-side Polar Checkout Sessions API, authoritative product_id mapping, HMAC-SHA256 webhook verification (hash_equals, 300s window), 512 KB payload cap (413), idempotent webhook-id claim/release replay defense, dual rate limiting (email|IP and per account), bcrypt DoS guard (max:128), and 2-step email change verification (SHA-256 token hash, GET preview + POST confirm).",
+      ],
+    },
+    tradeoffs: {
+      id: [
+        "Menggunakan Blade SSR + Tailwind v4 + Vanilla JS tanpa framework SPA berat agar halaman cepat dimuat, permukaan serangan JS minimal, dan kebijakan CSP nonce ketat per request mudah diterapkan.",
+        "Merancang mesin pemindaian 100% deterministik (0 biaya token LLM sisi server) sambil menyediakan prompt perbaikan siap salin dan server MCP stateless agar analisis tetap cepat, hemat biaya, dan dapat diaudit.",
+      ],
+      en: [
+        "Chose Laravel Blade SSR + Tailwind v4 + Vanilla JS over a heavy SPA framework to keep initial payloads small, minimize client-side attack surface, and enforce per-request CSP nonces cleanly.",
+        "Kept the scanning engine fully deterministic (0 server-side LLM token cost) while emitting copy-paste fix prompts and exposing a stateless MCP server so audits stay predictable, fast, and auditable.",
+      ],
+    },
+    outcomes: {
+      id: [
+        "Dirilis live di produksi pada https://vibelatch.app dengan sistem pembayaran global USD (Polar.sh MoR), 42 panduan perbaikan keamanan, dan 3 micro-tool client-side gratis (CSP & Security Headers Generator, .env Leak Checker, Supabase RLS SQL Policy Generator).",
+        "Terverifikasi melalui 84 automated PHPUnit tests (901 assertions) mencakup bypass SSRF, IDOR, paywall, manipulasi/replay webhook, redaksi secret, discovery Layer 2, keamanan akun, dan isolasi MCP.",
+      ],
+      en: [
+        "Live in production at https://vibelatch.app with global USD billing (Polar.sh MoR), 42 security fix guides, and 3 free client-side micro-tools (CSP & Security Headers Generator, .env Leak Checker, Supabase RLS SQL Policy Generator).",
+        "Verified by 84 passing PHPUnit tests (901 assertions) covering SSRF bypasses, IDOR, paywalls, webhook tampering/replays, secret redaction, Layer 2 discovery, account security, and MCP isolation.",
+      ],
+    },
+    tags: ["Laravel 13", "AppSec", "OWASP Top 10", "MCP Server", "Polar.sh", "Cloudflare"],
+    image: vibeLatchPreview,
+    imageFit: "cover",
+    visualSummary: {
+      id: [
+        "User / Cursor MCP -> Cloudflare (Full Strict SSL) -> Laravel 13 (CSP Nonce, Billing)",
+        "SSRF-Guarded Scanner (DNS Pinning, 2 MB cap) -> Redaksi Secret di Memori",
+        "Layer 1 Pasif Gratis + Layer 2 Terverifikasi Pemilik · 84 Tests (901 Assertions)",
+      ],
+      en: [
+        "User / Cursor MCP -> Cloudflare (Full Strict SSL) -> Laravel 13 (CSP Nonce, Billing)",
+        "SSRF-Guarded Scanner (DNS Pinning, 2 MB cap) -> In-Memory Secret Redaction",
+        "Free Passive Layer 1 + Verified Layer 2 Audit · 84 Tests (901 Assertions)",
+      ],
+    },
+    credit: { id: "Solo-Built AppSec SaaS · Live Production", en: "Solo-Built AppSec SaaS · Live Production" },
+    github: null,
+    live: "https://vibelatch.app",
+    stackLayers: [
+      {
+        layer: { id: "Backend & SSR", en: "Backend & SSR" },
+        tech: "Laravel 13 (PHP 8.3+), Eloquent ORM, Blade SSR",
+        host: "Heroku Basic Dyno",
+      },
+      {
+        layer: { id: "Frontend", en: "Frontend" },
+        tech: "Tailwind CSS v4, Vite 8, Vanilla JavaScript",
+        host: "Heroku / Cloudflare",
+      },
+      {
+        layer: { id: "Database & Mail", en: "Database & Mail" },
+        tech: "PostgreSQL (Essential-0) / SQLite (testing), Redis, Resend SMTP (Tokyo)",
+        host: "Heroku · Cloudflare Full Strict SSL",
+      },
+      {
+        layer: { id: "Billing & MCP", en: "Billing & MCP" },
+        tech: "Polar.sh MoR (HMAC-SHA256 Webhooks), Stateless MCP (POST /api/mcp)",
+        host: "Global USD · JSON-RPC 2.0",
+      },
+    ],
+    verificationMetrics: [
+      {
+        metric: { id: "Automated Security Tests (PHPUnit)", en: "Automated Security Tests (PHPUnit)" },
+        result: { id: "84 tests passed (901 assertions)", en: "84 tests passed (901 assertions)" },
+      },
+      {
+        metric: { id: "Secret Leak Patterns", en: "Secret Leak Patterns" },
+        result: { id: "16+ pola terdeteksi & diredaksi di memori", en: "16+ patterns detected & redacted in memory" },
+      },
+      {
+        metric: { id: "Model Audit & AI Editor MCP", en: "Scan Model & AI Editor MCP" },
+        result: { id: "2-layer etis + 3 MCP tools (scan_url, list_projects, get_project_findings)", en: "2-layer ethical model + 3 MCP tools (scan_url, list_projects, get_project_findings)" },
+      },
+      {
+        metric: { id: "Panduan, Micro-Tools & Biaya LLM", en: "Guides, Micro-Tools & LLM Cost" },
+        result: { id: "42 fix guides · 3 micro-tools · 0 biaya token LLM server", en: "42 fix guides · 3 micro-tools · 0 server-side LLM token cost" },
+      },
+    ],
+  },
+  {
+    slug: "invenio-broadcast-inventory-system",
+    n: "02",
     title: {
       id: "INVENIO — Sistem Inventaris & Sirkulasi Peralatan Broadcast TV",
       en: "INVENIO — Broadcast TV Equipment Inventory & Circulation System",
@@ -595,7 +725,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "etiket-cepat",
-    n: "02",
+    n: "03",
     title: {
       id: "EtiketCepat — PWA Etiket Obat Thermal 48mm Offline-First",
       en: "EtiketCepat — Offline-First Thermal Pharmacy Label PWA",
@@ -706,7 +836,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "academic-task-management-system",
-    n: "03",
+    n: "04",
     title: {
       id: "Sistem Manajemen Tugas Akademik",
       en: "Academic Task Management System",
@@ -778,7 +908,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "homelab-mini-soc-hybrid",
-    n: "04",
+    n: "05",
     title: {
       id: "Homelab Mini SOC (Arsitektur Hybrid)",
       en: "Homelab Mini SOC (Hybrid Architecture)",
@@ -972,7 +1102,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "sif-2026-e-ticketing-platform",
-    n: "05",
+    n: "06",
     title: {
       id: "Backend E-Ticketing & Registrasi SIF 2026",
       en: "SIF 2026 E-Ticketing & Registration Backend",
@@ -1038,7 +1168,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "deception-honeypot-intelligence-platform",
-    n: "06",
+    n: "07",
     title: {
       id: "Platform Intelijen Deception Honeypot",
       en: "Deception Honeypot Intelligence Platform",
@@ -1104,7 +1234,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "church-profile-website",
-    n: "07",
+    n: "08",
     title: {
       id: "Website Profil Gereja",
       en: "Church Profile Website",

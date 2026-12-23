@@ -11,6 +11,7 @@ const currentDate = new Date().toISOString().split('T')[0];
 const routes = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/projects', priority: '0.95', changefreq: 'weekly' },
+  { path: '/projects/vibelatch', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/invenio-broadcast-inventory-system', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/etiket-cepat', priority: '0.85', changefreq: 'monthly' },
   { path: '/projects/academic-task-management-system', priority: '0.85', changefreq: 'monthly' },
